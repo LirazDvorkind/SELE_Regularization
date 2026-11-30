@@ -36,6 +36,12 @@ parse with `unexpected EOF while looking for matching`, and the file is left unw
 the Write tool (or Edit) for file content; keep Bash for commands. If a script must be run
 from a temporary file, Write it first, then run it.
 
+### Long-running scripts
+
+Any script run from the shell, foreground or background, should use the CPU fully: run
+independent work in parallel across cores, and vectorise rather than loop where possible.
+Wrap its main loops in `tqdm` so progress and remaining time are visible.
+
 ### Commit messages
 
 One short sentence that captures the gist of the change without glossing over anything

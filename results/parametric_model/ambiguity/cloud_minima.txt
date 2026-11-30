@@ -1,0 +1,343 @@
+Every walker fits its ELE within 0.1% (relative L2). One row per connected piece of the cloud (10-nearest-neighbour graph): its best walker.
+minima: local ELE minima in that piece, merged into it. par err: RMS over the five parameters of |log10(value/true)|, in decades.
+SELE dev: relative L2 distance from the true SELE over 0-30 um.
+
+random_00
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.281e+17       9.03  3.832e+04  1.757e-08      7.51     3.18    0.0000       0.000       0.00
+piece 1        963     68   5.632e+18        179  7.347e+05  1.457e-07      4.21     3.08    0.0112       1.178      13.22
+piece 2         37      2   8.105e+17       45.4  1.879e+05  1.654e-08      9.51     4.08    0.0685       0.570      15.85
+
+random_01
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       4.073e+16         54  6.995e+05  2.499e-08      1.15     10.4    0.0000       0.000       0.00
+piece 1       1000     79   1.243e+17        134  1.739e+06  7.658e-08      2.45     17.4    0.0066       0.422      38.66
+
+random_02
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.714e+16         16  3.734e+06  8.359e-09     0.563     3.55    0.0000       0.000       0.00
+piece 1       1000     81   1.626e+16         10  2.338e+06  1.148e-08     0.443     3.31    0.0131       0.180       0.26
+
+random_03
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.240e+16       74.8  2.813e+06  4.519e-08      1.32     15.7    0.0000       0.000       0.00
+piece 1       1000     71   5.660e+16        118  4.448e+06  7.098e-08      1.89     20.4    0.0099       0.200      16.49
+
+random_04
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       7.106e+18       8.78  1.296e+04  5.678e-08      1.87    0.586    0.0000       0.000       0.00
+piece 1        956     66   6.210e+18       10.1  1.476e+04  5.762e-08      2.38    0.686    0.0054       0.065       2.13
+piece 2         44      4   1.801e+18       6.25  1.049e+04  7.153e-09      5.95    0.989    0.0242       0.538       1.56
+
+random_05
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.925e+16       41.1  5.560e+02  7.648e-09      6.41     5.51    0.0000       0.000       0.00
+piece 1       1000     57   1.583e+16       34.4  2.690e+02  5.303e-09      2.83     4.22    0.0037       0.230       6.41
+
+random_06
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.254e+17       10.1  1.034e+06  6.068e-09     0.831     2.26    0.0000       0.000       0.00
+piece 1       1000     92   2.071e+18       83.1  8.620e+06  4.894e-08      2.57     3.71    0.0265       0.920      27.45
+
+random_07
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       6.170e+16         17  1.599e+06  1.045e-08       2.9     3.91    0.0000       0.000       0.00
+piece 1       1000     79   5.437e+16       15.8  1.486e+06  8.381e-09      2.23     3.45    0.0201       0.074       9.80
+
+random_08
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.462e+17       76.6  8.621e+06  1.155e-08     0.281     7.17    0.0000       0.000       0.00
+piece 1       1000     82   2.832e+16       11.3  1.272e+06  5.878e-08     0.246     6.85    0.0113       0.744       0.59
+
+random_09
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       8.871e+16       28.8  4.799e+06  5.047e-08      3.61     8.27    0.0000       0.000       0.00
+piece 1       1000     79   8.208e+16       29.5  4.899e+06  2.253e-08      2.43     6.74    0.0185       0.175      16.69
+
+random_10
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.274e+18       17.9  1.538e+03  1.900e-07     0.241     1.35    0.0000       0.000       0.00
+piece 1       1000     94   2.567e+18       48.1  1.828e+03  2.040e-07     0.339     2.54    0.0100       0.212       3.33
+
+random_11
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.488e+18        154  1.339e+03  6.213e-08       8.7      3.8    0.0000       0.000       0.00
+piece 1        960     72   4.265e+18        178  2.232e+03  5.761e-08      7.12     3.63    0.0045       0.118       1.55
+piece 2         40      5   1.353e+17       12.2  3.420e+02  7.101e-09      3.61     2.64    0.0182       0.958       7.67
+
+random_12
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.686e+18       86.6  7.024e+02  2.048e-08     0.228     2.72    0.0000       0.000       0.00
+piece 1        975     88   2.179e+18        126  2.159e+03  5.470e-08     0.509     4.46    0.0041       0.352       8.09
+piece 2         25      3   1.387e+17       7.85  7.534e+02  1.649e-08     0.219     2.86    0.0808       0.791       6.18
+
+random_13
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.634e+16       21.6  3.572e+02  1.676e-07      3.12       12    0.0000       0.000       0.00
+piece 1       1000     83   1.466e+17       58.7  1.684e+03  1.051e-07      4.04     11.2    0.0055       0.461       2.96
+
+random_14
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.634e+17       6.25  4.311e+02  1.219e-07     0.164     2.89    0.0000       0.000       0.00
+piece 1       1000     88   4.936e+17       6.41  5.066e+02  2.186e-07     0.134     2.21    0.0031       0.174       2.65
+
+random_15
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.222e+18       43.9  8.389e+06  4.004e-08      8.83     3.53    0.0000       0.000       0.00
+piece 1       1000     90   5.370e+17       22.9  4.379e+06  2.177e-08      9.52     3.52    0.0055       0.268       3.66
+
+random_16
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.661e+16       24.2  1.622e+03  5.102e-08     0.649     9.59    0.0000       0.000       0.00
+piece 1       1000     87   1.525e+16       15.8  1.061e+03  1.554e-07      1.27     12.4    0.0092       0.298       3.47
+
+random_17
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.471e+18        129  1.475e+04  6.597e-08     0.423     4.22    0.0000       0.000       0.00
+piece 1       1000     89   1.868e+18        119  1.373e+04  2.323e-07     0.592     4.77    0.0084       0.260       2.59
+
+random_18
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.974e+18       6.16  2.296e+05  2.824e-08      3.21    0.698    0.0000       0.000       0.00
+piece 1       1000     91   6.981e+18       7.61  2.829e+05  1.532e-08      1.57    0.547    0.0122       0.221       1.19
+
+random_19
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.061e+17        108  6.093e+06  5.605e-08      1.03     15.6    0.0000       0.000       0.00
+piece 1       1000     69   1.450e+16       18.7  1.049e+06  2.534e-08     0.175     6.58    0.0073       0.724      30.51
+
+random_20
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       6.600e+16       58.8  7.104e+02  1.830e-08     0.244     9.08    0.0000       0.000       0.00
+piece 1        979     91   3.434e+16       96.2  4.238e+02  1.418e-07     0.889     24.8    0.0022       0.506      13.71
+piece 2         21      4   1.802e+17       67.5  1.102e+03  2.477e-07      3.46     11.7    0.0611       0.753      13.81
+
+random_21
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.933e+17       21.9  7.864e+03  7.845e-08     0.511     5.97    0.0000       0.000       0.00
+piece 1       1000     89   1.195e+18       67.5  2.418e+04  2.572e-08     0.257     4.34    0.0061       0.534       3.14
+
+random_22
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       6.875e+18       30.8  4.851e+06  1.103e-08      5.36     1.11    0.0000       0.000       0.00
+piece 1       1000     82   6.687e+18       29.8  4.723e+06  1.956e-08      5.64     1.12    0.0135       0.112       0.34
+
+random_23
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.740e+17       6.88  5.769e+06  1.392e-07     0.129     3.67    0.0000       0.000       0.00
+piece 1       1000     64   2.928e+17       10.7  8.985e+06  1.700e-07     0.121     3.65    0.0089       0.164       1.47
+
+random_24
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       7.642e+17       35.3  3.087e+02  9.128e-09     0.312     3.38    0.0000       0.000       0.00
+piece 1       1000     73   2.731e+18       38.7  3.063e+02  1.080e-08      0.17     2.09    0.0016       0.276       9.15
+
+random_25
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       9.689e+17       12.5  1.507e+05  3.512e-08     0.346     2.09    0.0000       0.000       0.00
+piece 1       1000     72   5.493e+17       8.21  9.915e+04  2.572e-08     0.354     2.13    0.0083       0.170       1.00
+
+random_26
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       9.019e+17        157  6.434e+04  1.322e-08      2.39     7.07    0.0000       0.000       0.00
+piece 1       1000     78   3.317e+17       52.2  2.360e+04  1.413e-07      5.04     7.55    0.0112       0.595       1.10
+
+random_27
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.297e+18       82.3  6.097e+03  1.212e-08      1.54     3.34    0.0000       0.000       0.00
+piece 1       1000     75   3.672e+17       24.4  1.625e+03  1.977e-08      2.42     4.11    0.0035       0.515       4.59
+
+random_28
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       6.230e+17       8.87  2.009e+02  6.457e-08     0.237     2.24    0.0000       0.000       0.00
+piece 1       1000     62   7.801e+17       9.31  2.861e+02  1.006e-07      0.22     2.09    0.0060       0.120       1.39
+
+random_29
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       4.677e+17       12.2  9.098e+05  6.821e-08      0.71     3.01    0.0000       0.000       0.00
+piece 1        969     79   1.279e+18       26.2  1.956e+06  1.369e-08     0.377     2.51    0.0084       0.441       0.70
+piece 2         31      3   4.278e+17       10.4  7.825e+05  6.333e-09     0.104     1.97    0.0425       0.595      23.59
+
+random_30
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       8.499e+16       58.6  2.246e+05  1.556e-08      7.01     8.28    0.0000       0.000       0.00
+piece 1       1000     83   7.309e+16       51.3  1.942e+05  2.933e-08      8.93     9.89    0.0114       0.140      14.21
+
+random_31
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       8.816e+17       48.3  2.159e+04  1.075e-08     0.614     3.86    0.0000       0.000       0.00
+piece 1        989     87   6.289e+17       34.6  1.452e+04  7.097e-09     0.368     3.37    0.0061       0.176       7.29
+piece 2         11      1   1.346e+16       5.04  1.308e+03  1.350e-07     0.135     6.84    0.0710       1.215      51.34
+
+random_32
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.443e+18       9.37  2.059e+05  1.858e-08     0.689     1.11    0.0000       0.000       0.00
+piece 1       1000     83   9.147e+17        5.1  1.119e+05  2.981e-08       1.3     1.36    0.0047       0.297       3.07
+
+random_33
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.197e+17       79.6  3.244e+06  1.924e-07      8.87     11.4    0.0000       0.000       0.00
+piece 1       1000     79   4.724e+16       21.9  8.879e+05  1.548e-07      7.81     10.9    0.0096       0.467       2.79
+
+random_34
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       6.781e+16        116  1.975e+04  2.281e-08     0.861     13.8    0.0000       0.000       0.00
+piece 1        983     84   2.900e+16       52.8  8.482e+03  2.506e-08     0.358     10.6    0.0027       0.327       0.90
+piece 2         17      2   1.263e+18        174  5.478e+04  9.351e-08      6.16     7.05    0.0653       0.768      33.27
+
+random_35
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.921e+16       17.6  3.541e+03  1.361e-08      4.56     4.74    0.0000       0.000       0.00
+piece 1        983     63   1.588e+16         17  2.413e+03  8.779e-09      1.68      3.8    0.0170       0.227       1.81
+piece 2         17      1   1.452e+16       36.8  1.753e+03  5.540e-09     0.293     4.47    0.0890       0.597      36.62
+
+random_36
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.327e+18        137  7.556e+02  2.609e-08       1.8     5.88    0.0000       0.000       0.00
+piece 1        903     86   5.491e+18        162  2.274e+03  1.504e-08      0.54     2.92    0.0057       0.435       6.56
+piece 2         97     12   8.263e+18       28.4  2.862e+03  1.175e-07     0.232    0.957    0.0258       0.728       5.91
+
+random_37
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       6.314e+18       31.7  3.734e+03  1.188e-07     0.166      1.2    0.0000       0.000       0.00
+piece 1       1000     87   5.612e+17       72.8  5.203e+03  4.447e-08      1.46     6.59    0.0108       0.683       9.29
+
+random_38
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       5.082e+18       51.5  3.255e+06  1.092e-07     0.251     1.76    0.0000       0.000       0.00
+piece 1       1000     89   2.195e+18       32.1  2.027e+06  1.204e-07     0.727     2.26    0.0075       0.294      10.13
+
+random_39
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       6.538e+16       57.9  8.872e+02  1.224e-07      9.87     15.4    0.0000       0.000       0.00
+piece 1       1000     78   8.909e+16       89.9  1.074e+03  8.876e-09      1.17     8.16    0.0060       0.666      14.86
+
+fm_srv_1e3
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  1.000e+03  3.536e-08         1     5.39    0.0000       0.000       0.00
+piece 1       1000     81   8.830e+17       49.3  2.133e+03  1.279e-08     0.683     3.98    0.0033       0.337       3.95
+
+fm_srv_1e4
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  1.000e+04  3.536e-08         1     5.39    0.0000       0.000       0.00
+piece 1        534     44   5.331e+17       39.5  1.350e+04  3.410e-08       1.1     4.87    0.0058       0.126       5.10
+piece 2        441     27   3.135e+17       9.53  3.266e+03  7.883e-09     0.298     2.15    0.0134       0.492       3.02
+piece 3         25      4   5.305e+18       12.2  6.685e+03  1.047e-07     0.238    0.832    0.0509       0.680       9.14
+
+fm_srv_1e5
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  1.000e+05  3.536e-08         1     5.39    0.0000       0.000       0.00
+piece 1        583     51   7.449e+18        169  5.307e+05  9.719e-09     0.102     2.45    0.0078       0.920       9.18
+piece 2        417     37   2.730e+17       25.5  8.105e+04  2.111e-08     0.863     4.67    0.0078       0.123       6.98
+
+fm_srv_5e5
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  5.000e+05  3.536e-08         1     5.39    0.0000       0.000       0.00
+piece 1        970     77   3.277e+18        174  2.752e+06  8.830e-08     0.556     4.19    0.0053       0.686      12.97
+piece 2         30      2   1.262e+18        106  1.645e+06  5.348e-09     0.449     4.48    0.0385       0.583       1.88
+
+fm_srv_1e6
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  1.000e+06  3.536e-08         1     5.39    0.0000       0.000       0.00
+piece 1       1000     80   1.730e+17       19.1  6.035e+05  2.437e-08     0.781     4.75    0.0117       0.201       7.06
+
+fm_srv_1e7
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  1.000e+07  3.536e-08         1     5.39    0.0000       0.000       0.00
+piece 1       1000     81   5.748e+16        7.4  2.339e+06  2.600e-08     0.416     3.74    0.0115       0.549      14.50
+
+fm_tau_8ns
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  4.472e+04  8.000e-09         1     3.92    0.0000       0.000       0.00
+piece 1        977     88   2.604e+18        188  2.588e+05  2.100e-08      1.13     4.84    0.0093       0.663       6.41
+piece 2         23      1   9.106e+18        106  1.710e+05  1.442e-08     0.438     1.72    0.0534       0.767      18.65
+
+fm_tau_15ns
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  4.472e+04  1.500e-08         1     4.63    0.0000       0.000       0.00
+piece 1        908     77   6.197e+17       53.1  7.653e+04  3.293e-08      1.52     5.27    0.0048       0.261       1.43
+piece 2         61      6   9.139e+18       94.3  1.318e+05  6.280e-08     0.106     1.63    0.0317       0.885      15.98
+piece 3         31      6   1.515e+17       7.44  1.038e+04  7.045e-09     0.182     2.03    0.0464       0.558       9.57
+
+fm_tau_20ns
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  4.472e+04  2.000e-08         1     4.92    0.0000       0.000       0.00
+piece 1        905     83   9.206e+17       72.5  1.031e+05  1.765e-07      1.34      5.4    0.0103       0.527       0.47
+piece 2         95      7   7.969e+18        114  1.569e+05  6.766e-08     0.109     1.96    0.0198       0.869      15.84
+
+fm_tau_40ns
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  4.472e+04  4.000e-08         1     5.47    0.0000       0.000       0.00
+piece 1        988     95   2.296e+18        128  1.781e+05  1.060e-07     0.587     4.39    0.0103       0.584       4.61
+piece 2         12      1   3.852e+17       12.9  2.050e+04  6.234e-09     0.517     2.23    0.0392       0.449      24.11
+
+fm_tau_60ns
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  4.472e+04  6.000e-08         1      5.7    0.0000       0.000       0.00
+piece 1       1000     79   5.108e+17       58.2  7.966e+04  6.515e-08     0.784     6.29    0.0093       0.194       8.77
+
+fm_tau_150ns
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       3.162e+17       31.6  4.472e+04  1.500e-07         1     6.02    0.0000       0.000       0.00
+piece 1       1000     98   3.325e+18        121  1.696e+05  1.796e-07     0.328     3.47    0.0069       0.626       7.48
+
+fm_rand_00
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.995e+17        191  1.822e+06  7.446e-08     0.134     14.6    0.0000       0.000       0.00
+piece 1       1000     78   4.982e+16       38.7  3.702e+05  1.511e-07      0.14     14.2    0.0080       0.576       2.04
+
+fm_rand_01
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       5.069e+18       20.4  9.558e+02  1.431e-08     0.346     1.09    0.0000       0.000       0.00
+piece 1       1000     79   5.284e+18         24  8.050e+02  2.274e-07     0.356     1.17    0.0039       0.539       0.58
+
+fm_rand_02
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.358e+16       78.2  3.318e+05  1.634e-07      3.26     28.7    0.0000       0.000       0.00
+piece 1       1000     87   1.971e+16        123  5.203e+05  2.546e-08      1.49     16.6    0.0065       0.417      23.50
+
+fm_rand_03
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.459e+16        103  6.485e+06  2.748e-08      1.35       16    0.0000       0.000       0.00
+piece 1       1000     71   2.056e+16        130  8.227e+06  4.382e-08      2.12     21.6    0.0065       0.156      18.64
+
+fm_rand_04
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.057e+17        107  8.021e+03  5.302e-09      1.59     6.67    0.0000       0.000       0.00
+piece 1       1000     73   1.535e+17       88.1  5.853e+03  6.002e-09      1.34     6.55    0.0018       0.101       0.73
+
+fm_rand_05
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.230e+17       8.82  1.036e+06  1.143e-07      1.15     4.71    0.0000       0.000       0.00
+piece 1       1000     87   2.948e+17       19.1  2.244e+06  1.299e-08     0.583     3.55    0.0132       0.519      12.99
+
+fm_rand_06
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.091e+16       84.3  4.352e+05  7.976e-08      4.47     21.8    0.0000       0.000       0.00
+piece 1       1000     94   3.204e+16        172  8.763e+05  1.792e-08      1.85     16.4    0.0132       0.397      13.36
+
+fm_rand_07
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.749e+16       8.63  3.685e+04  3.876e-08     0.208     5.14    0.0000       0.000       0.00
+piece 1       1000     78   3.598e+17       98.1  4.188e+05  3.287e-08     0.682     8.95    0.0036       0.866      14.16
+
+fm_rand_08
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       4.644e+17       82.4  9.111e+05  2.419e-08       2.2     7.16    0.0000       0.000       0.00
+piece 1       1000     78   2.737e+16       7.05  7.804e+04  7.499e-08      1.65     5.91    0.0086       0.900      12.85
+
+fm_rand_09
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       2.874e+16       43.2  1.995e+03  8.809e-08     0.258     15.3    0.0000       0.000       0.00
+piece 1        988    101   2.959e+17        121  7.909e+03  1.423e-08     0.435     9.13    0.0051       0.673      16.95
+piece 2         12      1   3.189e+17         23  6.925e+02  6.415e-09     0.314     3.11    0.0786       0.732      33.87
+
+fm_rand_10
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       7.310e+18        101  4.130e+05  1.985e-08     0.217     1.94    0.0000       0.000       0.00
+piece 1       1000     79   4.708e+17       27.1  1.101e+05  6.424e-08       1.5     4.45    0.0106       0.780       7.49
+
+fm_rand_11
+candidate  walkers minima  p0 [cm^-3]  D [cm2/s]   S [cm/s]    tau [s]  alpha_sc  Ln [um]  ELE err% par err dec  SELE dev%
+truth                       1.646e+16       54.6  7.064e+06  1.806e-07      1.97     23.8    0.0000       0.000       0.00
+piece 1       1000     74   1.826e+16       60.6  7.850e+06  1.351e-07      1.85     22.5    0.0089       0.068       2.94

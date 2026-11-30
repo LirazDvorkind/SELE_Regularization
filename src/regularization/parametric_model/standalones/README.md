@@ -9,14 +9,15 @@ physics on samples from that Gaussian, not from a generative model.
 - `parametric_model_training.ipynb` — Colab notebook, the one you run
 - `train_parametric_model.py` — the same training run locally (CPU is fine)
 - `run_inference.py` — reconstruct SELE from a measurement: best draw plus the draws that fit
-- `parameter_recovery_study.py` — how often each parameter is recovered, on 400 fresh
-  simulator curves. Each parameter is judged against the method's own spread σ (the draws
-  within 1% in ELE): *recovered* if the best draw is within 2σ of the truth and ±2σ spans
-  under half the parameter's box; *not determined* if within 2σ but ±2σ spans most of the box
-  (the ELE does not fix it, and the method says so); *wrong* if more than 2σ off. About 13
-  minutes; `--replot` redraws from the cached results.
-- `check_calibration.py` — how often the predicted Gaussian misses the true parameters, and
-  whether each miss is ambiguity the data leaves open or a real failure
+- `check_calibration.py` — whether the network is honest: how often the predicted Gaussian
+  misses the true parameters, and whether each miss is ambiguity the data leaves open or a
+  real failure
+- `check_ambiguity.py` — whether the network is sharp and complete: its spread against every
+  parameter set that truly fits the ELE, found without it by `../walkers.py`
+- `cloud_minima.py` — from the clouds `check_ambiguity.py` cached, the best walker in each
+  connected piece of the cloud, in physical units beside the truth: equally valid answers to
+  judge on physical grounds
+- `plot_test_set_results.py` — the consolidated figures for both test sets
 
 ## Workflow
 
@@ -135,6 +136,43 @@ explains the data.
 
 It warns if the dataset's ELE no longer matches the current simulator. In that case the
 network learned older physics, and the triage and the forward-model rows mix the two.
+
+Judge the network from its own centre with its own σ. Measuring misses from the best-fitting
+draw instead looks natural but is biased: that draw is itself one random point of the spread,
+so its scatter adds to the truth's, and even a perfect network would then be called wrong
+about 16% of the time.
+
+## What the data allows, and what the network shows of it
+
+```bash
+python -m src.regularization.parametric_model.standalones.check_ambiguity
+```
+
+Calibration cannot tell a network that is too narrow from one that is exactly right but
+facing a narrow problem. That needs a yardstick that does not involve the network:
+`walkers.py` finds every parameter set in the box whose ELE fits within a tolerance, using
+only the simulator. A population of walkers is moved through parameter space while the
+tolerance is tightened in steps, keeping only moves that still fit. Their spread is the
+ambiguity of the problem itself.
+
+The tolerance is 0.1%. The simulator is noiseless, so tighter is always better here; on a
+real measurement it should be the measurement's own precision, since fitting below that fits
+the noise.
+
+The script compares, on fresh simulator curves: each quantity's spread, the share of the
+walker cloud inside the network's 2σ region, whether the fitting set is curved, and the SELE
+spread by depth. It also redraws the forward-model test set from the walkers alone. Two
+things to keep in mind when reading it:
+
+- The network learned from noiseless curves, so in the two directions the ELE pins down
+  tightly its Gaussian is far thinner than any finite tolerance. Coverage in all five
+  directions therefore reads low even for a good network; the three loosest directions are
+  the fair comparison.
+- The set of parameters that fit is curved, and a Gaussian is not. Its draws far from the
+  centre stop fitting, so the draws that do fit come from a central patch and understate how
+  far the SELE can vary at depth. The walker cloud is the honest account of that.
+
+It takes about half an hour on 20 cores; `--replot` redraws from the cached clouds.
 
 ## The parameter box
 

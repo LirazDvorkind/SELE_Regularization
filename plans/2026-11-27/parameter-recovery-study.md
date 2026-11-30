@@ -1,5 +1,10 @@
 # 2026-11-27 — Parameter recovery of the parametric model
 
+> **Superseded 2026-11-30.** The study's recovered / not determined / wrong judgement measured
+> from the best-fitting draw, which inflates misses (a perfect network would score about 16%
+> "wrong"), and its findings also predate restoring the free-carrier blend. The script and its
+> results were removed; see `plans/2026-11-28/evaluation-consolidation.md`.
+
 ## Meeting with Alon
 
 - Discussed the parametric model's results on the 5-parameter synthetic (forward-model) test set.

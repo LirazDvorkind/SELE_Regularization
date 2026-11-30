@@ -1,0 +1,25 @@
+Hi all,
+
+An update before tomorrow's meeting with Alon, covering step 1 (failure rate), Gideon's question, and a proposal for step 2. Two short reports are attached.
+
+1. Failure rate (step 1)
+On 10,000 held-out simulator curves, the true parameters fall outside the network's 2-sigma 1.9-4.9% of the time per parameter, and 6.9% jointly over all five, against 4.55% for a perfect network. None of these misses is a failure to explain the data: in every one, the network's distribution still contains parameter sets that reproduce the measured ELE. So the network is honest about its uncertainty, and when its parameters miss, it has found another set that fits the ELE equally well.
+
+2. Gideon's question: which parameter sets give similar solutions, and where?
+I searched for every parameter set in the box that reproduces a given ELE, using only the simulator and no network. The answer is clear:
+- Where the light generates carriers (99% within the first ~1.5 um), all of these sets give the same SELE, to about 0.3% in the first micrometre. Inside the region the data sees, non-uniqueness is not a practical problem.
+- Deeper, they diverge: typically +-13% at 3-8 um and +-38% at 8-30 um, even with the ELE fitted to 0.1%. This is the true ill-posedness, and it sits where G is essentially zero.
+I also tried limiting doping and D to the ranges measured for the wafer (SI). It narrows the deep spread somewhat but does not remove it, and since we chose a wide parameter box on purpose, I have not pursued it.
+
+3. Tamir's point on priors
+I agree with separating the fitting model from the prior. The finding above says where the prior matters: only beyond the first few micrometres, and there it decides the answer almost entirely, because the data says nothing. L2 or L1 on the five (normalised) parameters would simply pull the answer towards the centre of the parameter box, which has no physical meaning; I can run them as a baseline if useful. A diffusion prior trained on curves from this same simulator would mostly relearn that box. So I think the real question is what independent information we trust about the deep SELE, rather than which regulariser to use.
+
+4. Step 2: does the network need to return several ranges?
+Partly. Compared with the full set of valid answers, the network covers them well in the directions the data leaves open. But that set is curved and the network outputs a single (straight) Gaussian, so it shows only a third to a half of the true SELE spread at depth. Returning several ranges, or a curved distribution, would fix this. A cheaper option is to keep the network and refine its output with the same search I used above (minutes per measurement, no retraining). I suggest starting with that, and retraining later if speed becomes important.
+
+Happy to go through it tomorrow.
+
+Best regards,
+Liraz
+
+Attachments: failure_rate.md, retrain_decision.md

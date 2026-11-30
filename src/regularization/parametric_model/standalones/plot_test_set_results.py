@@ -4,12 +4,13 @@
 
 Writes to ``results/parametric_model/test_set_comparison/``:
   * ``forward_model_curves.png`` -- every forward-model curve: truth, best draw, and the
-    envelope of draws within ``uncertainty.TOLERANCE`` in ELE.
+    envelope of draws within ``uncertainty.TOLERANCE`` in ELE, with the true and best-draw
+    parameters under each panel.
   * ``paper_curves.png`` -- the same for Tamir Yeshurun's paper-figure curves.
   * ``paired_sweeps.png`` -- each paper sweep curve overlaid with its forward-model twin at
     the same SRV or lifetime.
   * ``parameter_recovery.png`` -- forward-model set only, since only it has true parameters:
-    best draw against truth, with the range over the draws that fit.
+    the network's centre against the truth, with ±2σ of its Gaussian.
   * ``set_comparison.png`` -- per-zone SELE error and 0-3 um coverage, both sets side by side.
     The gap between them is the model mismatch the paper-figure curves carry.
 """
@@ -28,6 +29,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from numpy.typing import NDArray
 
+from src.forward_model.parameters import PARAMETER_SPEC as SPEC
 from src.regularization.parametric_model import uncertainty as unc
 from src.regularization.parametric_model.inference import load_model, sample_sele
 from src.regularization.parametric_model.standalones.run_inference import _DEFAULT_CHECKPOINT
@@ -67,6 +69,8 @@ class Scored:
     selection: unc.Selection
     zone_errors: NDArray[np.float64]     # relative, one per _ZONES entry
     coverage_0_3: float
+    mean_normalized: NDArray[np.float64]
+    covariance_normalized: NDArray[np.float64]
     true_params: NDArray[np.float64] | None = None
 
 
@@ -83,13 +87,34 @@ def _score(model, curve_id, group, ele, truth_z, truth_sele, n_samples, true_par
                       / np.linalg.norm(truth[zone]))
     inside = (truth >= selection.low) & (truth <= selection.high)
     return Scored(curve_id, group, z_um, truth, selection, np.array(errors),
-                  float(inside[z_um < 3.0].mean()), true_params)
+                  float(inside[z_um < 3.0].mean()), ensemble.mean_normalized,
+                  ensemble.covariance_normalized, true_params)
+
+
+def _parameter_table(ax, item: Scored) -> None:
+    ax.axis("off")
+    lines = [f"{'':<15}{'true':>9}{'best':>9}"]
+    for name, unit, true, best in zip(SPEC.names, SPEC.units, item.true_params,
+                                      item.selection.best_params):
+        label = f"{name} [{unit}]" if unit != "-" else name
+        lines.append(f"{label:<15}{true:>9.2e}{best:>9.2e}")
+    ax.text(0.5, 1.25, "\n".join(lines), transform=ax.transAxes, ha="center", va="top",
+            family="monospace", fontsize=7.5)
 
 
 def _curve_grid(scored: List[Scored], title: str, path: Path) -> None:
     rows = int(np.ceil(len(scored) / _COLUMNS))
-    fig, axes = plt.subplots(rows, _COLUMNS, figsize=(3.0 * _COLUMNS, 2.5 * rows + 0.8),
-                             squeeze=False)
+    with_params = all(item.true_params is not None for item in scored)
+    if with_params:
+        fig = plt.figure(figsize=(3.0 * _COLUMNS, 3.4 * rows + 0.8))
+        grid = fig.add_gridspec(rows * 2, _COLUMNS, height_ratios=[2.5, 0.9] * rows)
+        axes = np.array([[fig.add_subplot(grid[2 * r, c]) for c in range(_COLUMNS)]
+                         for r in range(rows)])
+        for k, item in enumerate(scored):
+            _parameter_table(fig.add_subplot(grid[2 * (k // _COLUMNS) + 1, k % _COLUMNS]), item)
+    else:
+        fig, axes = plt.subplots(rows, _COLUMNS, figsize=(3.0 * _COLUMNS, 2.5 * rows + 0.8),
+                                 squeeze=False)
     for ax, item in zip(axes.flat, scored):
         x = item.z_um
         ax.fill_between(x, item.selection.low * 100, item.selection.high * 100,
@@ -186,20 +211,27 @@ def _paired_sweeps(paper: List[Scored], forward: List[Scored], path: Path) -> No
     plt.close(fig)
 
 
-def _parameter_recovery(scored: List[Scored], names, units, path: Path) -> None:
-    fig, axes = plt.subplots(1, len(names), figsize=(3.3 * len(names), 3.6))
+def _parameter_recovery(scored: List[Scored], spec, path: Path) -> None:
+    """The network's own claim against the truth: its centre, and ±2σ of its Gaussian.
+
+    Judged from the centre, never from the best draw: the best draw is one random point of the
+    spread, so measuring from it would add its own scatter to every miss.
+    """
+    names, units = spec.names, spec.units
+    fig, axes = plt.subplots(1, len(names), figsize=(3.3 * len(names), 3.9))
     for j, (ax, name, unit) in enumerate(zip(axes, names, units)):
         all_values = []
         for item in scored:
             color, marker, _ = _GROUP_STYLE[item.group]
             true = item.true_params[j]
-            kept = item.selection.kept.params[:, j]
-            best = item.selection.best_params[j]
-            ax.plot([true, true], [kept.min(), kept.max()], color=color, alpha=0.5,
-                    linewidth=1.2)
-            ax.plot(true, best, marker=marker, color=color, markersize=6,
+            mean = item.mean_normalized
+            sigma = np.sqrt(np.diag(item.covariance_normalized))
+            centre, low, high = (spec.from_normalized(spec.clip_normalized(mean + k * sigma))[j]
+                                 for k in (0.0, -2.0, 2.0))
+            ax.plot([true, true], [low, high], color=color, alpha=0.5, linewidth=1.2)
+            ax.plot(true, centre, marker=marker, color=color, markersize=6,
                     markeredgecolor="white", markeredgewidth=0.8, linestyle="none")
-            all_values += [true, kept.min(), kept.max()]
+            all_values += [true, low, high]
         low, high = min(all_values) / 1.5, max(all_values) * 1.5
         ax.plot([low, high], [low, high], color=_INK_MUTED, linewidth=1, linestyle=":")
         ax.set_xscale("log")
@@ -211,14 +243,14 @@ def _parameter_recovery(scored: List[Scored], names, units, path: Path) -> None:
         ax.set_xlabel("true", fontsize=9)
         ax.tick_params(labelsize=7)
         ax.grid(alpha=0.2)
-    axes[0].set_ylabel("best draw (bar: range over draws that fit)", fontsize=9)
+    axes[0].set_ylabel("network centre (bar: ±2σ of its Gaussian)", fontsize=9)
 
     handles = [plt.Line2D([], [], color=c, marker=m, linestyle="none", markersize=6, label=l)
                for c, m, l in _GROUP_STYLE.values()]
-    fig.suptitle("Forward-model set: parameters are not recovered, even where SELE is",
-                 fontsize=11)
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=9)
+    fig.suptitle("Forward-model set: the network's parameters against the truth", fontsize=11)
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=9,
+               bbox_to_anchor=(0.5, 0.0))
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
@@ -289,7 +321,7 @@ def main() -> None:
     _curve_grid(paper, "Paper-figure test set (Yeshurun): parametric reconstruction",
                 _OUTPUT_DIR / "paper_curves.png")
     _paired_sweeps(paper, forward, _OUTPUT_DIR / "paired_sweeps.png")
-    _parameter_recovery(forward, model.spec.names, model.spec.units,
+    _parameter_recovery(forward, model.spec,
                         _OUTPUT_DIR / "parameter_recovery.png")
     _set_comparison(paper, forward, _OUTPUT_DIR / "set_comparison.png")
     print(f"figures written to {_OUTPUT_DIR}")

@@ -42,6 +42,14 @@ Any script run from the shell, foreground or background, should use the CPU full
 independent work in parallel across cores, and vectorise rather than loop where possible.
 Wrap its main loops in `tqdm` so progress and remaining time are visible.
 
+"Fully" means half the machine, not all of it: cap worker pools at `os.cpu_count() // 2` so
+the PC stays usable while the script runs. A worker count alone doesn't enforce that --
+libraries open their own thread pools inside each worker -- so cap the process itself at
+launch: start it confined to half the cores at low priority (on Windows,
+from Git Bash, `cmd //c start "" //b //low //affinity FF python ...`, where `FF` selects 8
+cores; the doubled slashes stop Git Bash rewriting them as paths). Worker
+processes inherit both limits, whatever threads they spawn.
+
 ### Commit messages
 
 One short sentence that captures the gist of the change without glossing over anything

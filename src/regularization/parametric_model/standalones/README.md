@@ -10,6 +10,8 @@ physics on samples from that Gaussian, not from a generative model.
 - `parametric_model_training.ipynb` — Colab notebook, the one you run
 - `train_parametric_model.py` — the same training run locally (CPU is fine)
 - `run_inference.py` — reconstruct SELE from a measurement: best draw plus the draws that fit
+- `parameter_ambiguity.py` — how each parameter shapes the SELE ambiguity the ELE leaves open, found by
+  the walker search in `walkers.py` without the network; `--pairs` runs the pair grids
 
 ## Workflow
 

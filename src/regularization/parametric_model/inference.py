@@ -1,9 +1,11 @@
 """From an ELE measurement to a family of plausible SELE curves.
 
 The network gives a Gaussian over normalised D, S and tau for a stated doping. Everything
-after that is physics: draw parameter vectors, complete each with the stated doping exactly,
-run the simulator, and the result is an ensemble of real profiles, so whatever is read off it
-stays physically admissible no matter how wide it gets.
+after that is physics: draw parameter vectors, give each its own doping drawn around the
+stated one with the error the network was trained with, run the simulator, and the result is
+an ensemble of real profiles, so whatever is read off it stays physically admissible no matter
+how wide it gets. Drawing the doping, rather than holding it at the stated value, lets the
+draws that fit the measurement correct a stated doping that is somewhat off.
 
 What this module reports are percentiles of that ensemble as drawn, with every sample counting
 equally. That is the network's own spread and it is *not* what the figures or the headline
@@ -40,6 +42,7 @@ class PosteriorModel:
     input_mode: str
     input_stats: Dict[str, NDArray[np.float64]]
     spec: ParameterSpec
+    doping_sigma_decades: float
 
 
 @dataclass(frozen=True)
@@ -51,7 +54,7 @@ class SeleEnsemble:
     ele: NDArray[np.float64]               # (n_samples, n_wavelengths), refit through G
     params: NDArray[np.float64]            # (n_samples, 4), physical units, doping included
     mean_normalized: NDArray[np.float64]   # (4,), doping at its stated value
-    covariance_normalized: NDArray[np.float64]  # (4, 4), zero in the doping row and column
+    covariance_normalized: NDArray[np.float64]  # (4, 4), doping uncorrelated with the rest
 
     def percentile(self, q) -> NDArray[np.float64]:
         return np.percentile(self.sele, q, axis=0)
@@ -75,6 +78,7 @@ def load_model(checkpoint_path: str, device: Optional[torch.device] = None) -> P
         input_mode=checkpoint["config"]["input_mode"],
         input_stats=stats,
         spec=ParameterSpec.from_dict(checkpoint["param_spec"]),
+        doping_sigma_decades=float(checkpoint["config"]["doping_sigma_decades"]),
     )
 
 
@@ -85,7 +89,8 @@ def predict_posterior(
 ) -> Tuple[NDArray[np.float64], NDArray[np.float64]]:
     """``(mean, covariance)`` over all *normalised* simulator parameters for one measurement.
 
-    The doping enters as given, with zero variance; the network supplies the rest.
+    The doping is centred on the stated value with the training-time error as its spread,
+    uncorrelated with the rest; the network supplies D, S and tau.
     """
     x = feat.transform(np.atleast_2d(ele), [doping], model.input_mode, model.input_stats)
     with torch.no_grad():
@@ -100,6 +105,8 @@ def predict_posterior(
     full_mean[predicted] = predicted_mean
     full_cov = np.zeros((model.spec.size, model.spec.size))
     full_cov[np.ix_(predicted, predicted)] = predicted_cov
+    shifted = model.spec.to_normalized(stated * 10.0 ** model.doping_sigma_decades)
+    full_cov[doping_index, doping_index] = (shifted[doping_index] - full_mean[doping_index]) ** 2
     return full_mean, full_cov
 
 
@@ -113,17 +120,11 @@ def sample_sele(
 ) -> SeleEnsemble:
     mean, covariance = predict_posterior(model, ele, doping)
 
-    doping_index = model.spec.names.index(CONDITIONING_PARAMETER)
-    predicted = np.arange(model.spec.size) != doping_index
     rng = np.random.default_rng(seed)
-    draws = np.tile(mean, (n_samples, 1))
-    draws[:, predicted] = rng.multivariate_normal(
-        mean[predicted], covariance[np.ix_(predicted, predicted)], size=n_samples,
-        method="cholesky")
+    draws = rng.multivariate_normal(mean, covariance, size=n_samples, method="cholesky")
     # The simulator was only ever exercised inside the sampled box, and a Gaussian has
     # unbounded tails, so clip rather than extrapolate the physics.
     params = model.spec.from_normalized(model.spec.clip_normalized(draws))
-    params[:, doping_index] = doping
 
     z_cm, _ = mesh_and_operator(resolution)
     sele = simulate_sele(params, z_cm)

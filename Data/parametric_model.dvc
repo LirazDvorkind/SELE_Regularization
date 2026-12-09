@@ -1,6 +1,6 @@
 outs:
-- md5: 87d5838096e20c83f89481b3b4d13da4.dir
-  size: 32923335
+- md5: e87e916778142e37c66cceeb25abdd15.dir
+  size: 31286531
   nfiles: 3
   hash: md5
   path: parametric_model

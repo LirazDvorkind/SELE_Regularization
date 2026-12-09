@@ -27,6 +27,7 @@ Built by `python -m src.test_set.build_forward_model_set`, which defines the cur
 - `ele.csv` is the closed-form ELE, the same route that generated the training set. The
   observation carries no discretisation error, so this is deliberately the ideal case.
 - No noise.
-- `index.csv` holds the true parameters. They are for scoring parameter recovery after
-  inference, and nothing that runs inference may read them. Read the index through
+- `index.csv` holds the true parameters. The doping `p0` is the one inference is given, as a
+  real wafer's would be; the rest are for scoring parameter recovery after inference, and
+  nothing that runs inference may read them. Read the index through
   `src/test_set/loader.py:load_forward_model_set`, which returns them separately from `ele`.

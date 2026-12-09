@@ -65,8 +65,8 @@ def filled_dip(truth: Truth, z_cm: NDArray[np.float64], sele: NDArray[np.float64
 
 
 # A plain p-type wafer from the wafer simulator: low at the surface, a broad peak near 1.5 um,
-# no junction. Parameters in src.forward_model.parameters order (p0, D, S, tau, alpha_scale).
-WAFER_PARAMETERS = (1e18, 5.0, 1e5, 5e-9, 1.0)
+# no junction. Parameters in src.forward_model.parameters order (p0, D, S, tau).
+WAFER_PARAMETERS = (1e18, 5.0, 1e5, 5e-9)
 
 
 def wafer_truth(z_cm: NDArray[np.float64]) -> NDArray[np.float64]:

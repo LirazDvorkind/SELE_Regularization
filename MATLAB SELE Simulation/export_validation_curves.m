@@ -38,7 +38,7 @@ B0      = 2.5e-10;
 
 %% Parameter draws, same laws as create_training_set.m
 n_validation = 200;
-params = zeros(n_validation, 5);
+params = zeros(n_validation, 4);
 SELE_all = zeros(n_validation, x_res);
 
 for i = 1:n_validation
@@ -49,11 +49,10 @@ for i = 1:n_validation
     D           = 10^(log10(5)     + (log10(200)    - log10(5))     * rand);
     S           = 10^(log10(200)   + (log10(1e7)    - log10(200))   * rand);
     tau         = 10^(log10(5e-9)  + (log10(2.5e-7) - log10(5e-9))  * rand);
-    alpha_scale = 10^(log10(0.1)   + (log10(10)     - log10(0.1))   * rand);
 
-    params(i, :) = [p0, D, S, tau, alpha_scale];
+    params(i, :) = [p0, D, S, tau];
 
-    SELE_all(i, :) = compute_sele_curve(p0, D, S, tau, alpha_scale, ...
+    SELE_all(i, :) = compute_sele_curve(p0, D, S, tau, ...
         x, wavelength_PL, E_sorted, sort_idx, NC, NV, Kb, TK, C_auger, B0, ...
         n_k_wavelength, n_w_drude, k_w_drude, k_no_drude);
 end

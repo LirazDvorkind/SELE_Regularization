@@ -128,12 +128,12 @@ def simulate_sele(
 ) -> NDArray[np.float64]:
     """SELE(x) for a batch of parameter vectors.
 
-    ``params`` is ``(n_curves, 5)`` ordered as ``src.forward_model.parameters.PARAMETER_NAMES``.
+    ``params`` is ``(n_curves, 4)`` ordered as ``src.forward_model.parameters.PARAMETER_NAMES``.
     Returns ``(n_curves, len(x_cm))``. The result does not depend on ``workers``.
     """
     params = np.atleast_2d(np.asarray(params, dtype=np.float64))
-    if params.shape[1] != 5:
-        raise ValueError(f"expected (n, 5) parameters, got {params.shape}")
+    if params.shape[1] != 4:
+        raise ValueError(f"expected (n, 4) parameters, got {params.shape}")
     x_cm = np.asarray(x_cm, dtype=np.float64).ravel()
 
     return map_curve_blocks(
@@ -161,7 +161,7 @@ class CurveTerms(NamedTuple):
 
 def curve_terms(params: NDArray[np.float64]) -> CurveTerms:
     band = emission_band()
-    p0, diffusivity, srv, tau, alpha_scale = (params[:, i][:, None] for i in range(5))
+    p0, diffusivity, srv, tau = (params[:, i][:, None] for i in range(4))
 
     tau_eff = effective_lifetime(p0, tau)
     ni = intrinsic_concentration(p0)
@@ -173,7 +173,7 @@ def curve_terms(params: NDArray[np.float64]) -> CurveTerms:
     # blending the two interpolated curves equals interpolating the blended one.
     k_eff = band.k_bulk + (band.k - band.k_bulk) * (p0 / 1e19)  # (B, E)
     wavelength_cm = band.wavelength_nm * 1e-7
-    alpha = 4.0 * np.pi * k_eff / wavelength_cm * alpha_scale   # (B, E)
+    alpha = 4.0 * np.pi * k_eff / wavelength_cm                 # (B, E)
 
     energy = band.photon_energy_ev
     emission_rate = (1.0 / (np.pi ** 2 * HBAR_EV_S ** 3 * C0_CM_PER_S ** 2 * ni ** 2)

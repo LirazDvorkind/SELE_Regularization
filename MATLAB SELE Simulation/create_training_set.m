@@ -18,7 +18,6 @@ TK   = 299;                % K
 c0   = 2.998e10;           % cm/s
 
 %% Emission-energy grid (used to integrate Sp(λ_emit, x) → SELE(x))
-% calc_Sp2 scales the whole emission-band alpha by the random alpha_scale.
 E_emit = 1240 ./ wavelength_PL;            % eV
 [E_sorted, sort_idx] = sort(E_emit(:));    % ascending (required by trapz)
 
@@ -61,13 +60,10 @@ for i = 1:n_samples
     tau_auger = 1 / (p0^2 * C_auger);
     tau_rad   = 1 / (p0 * B0);
     
-    % 2. D, SRV, tau, emission absorption coeff randomization:
+    % 2. D, SRV, tau randomization:
     D = 50 + (200 - 50) * rand;
     S = 10^(log10(200)  + (log10(1e7) - log10(200))  * rand);
     tau = 10^(log10(5e-9) + (log10(2.5e-7) - log10(5e-9)) * rand);
-
-    % Emission absorption is hard to measure so vary it so the prior stays agnostic to it
-    alpha_scale = 10^(log10(0.1) + (log10(10) - log10(0.1)) * rand);
 
     % Effective lifetime
     tau_eff = 1 / (1/tau + 1/tau_rad + 1/tau_auger);
@@ -80,8 +76,7 @@ for i = 1:n_samples
     %  produces an observable PL photon at emission wavelength λ_emit?
     Sp_2d = calc_Sp2( ...
         x, wavelength_PL, p0, ni, tau_eff, S, D, ...
-        n_k_wavelength, n_w_drude, k_eff, k_no_drude, ...
-        alpha_scale);
+        n_k_wavelength, n_w_drude, k_eff, k_no_drude);
 
     % Integrate over emission energy → true SELE(x)
     SELE = trapz(E_sorted, Sp_2d(sort_idx, :), 1);

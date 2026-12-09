@@ -1,4 +1,4 @@
-"""The five free parameters of the SELE forward model.
+"""The four free parameters of the SELE forward model.
 
 Transcribed from the randomisation block of ``MATLAB SELE Simulation/create_training_set.m``,
 with one deliberate departure: ``D`` reaches down to 5 rather than 50 cm^2/s, and is sampled
@@ -17,8 +17,8 @@ import numpy as np
 from numpy.typing import NDArray
 
 # Order is fixed: it defines the column order of every parameter array in this project.
-PARAMETER_NAMES: Tuple[str, ...] = ("p0", "D", "S", "tau", "alpha_scale")
-PARAMETER_UNITS: Tuple[str, ...] = ("cm^-3", "cm^2/s", "cm/s", "s", "-")
+PARAMETER_NAMES: Tuple[str, ...] = ("p0", "D", "S", "tau")
+PARAMETER_UNITS: Tuple[str, ...] = ("cm^-3", "cm^2/s", "cm/s", "s")
 # ``D``'s floor is 5, not the 50 of create_training_set.m, and it is sampled log-uniformly.
 # D and tau reach the curve *shape* only through Ln = sqrt(D tau_eff), so they are
 # interchangeable there, but tau also sets brightness on its own. A floor on D is therefore a
@@ -27,9 +27,9 @@ PARAMETER_UNITS: Tuple[str, ...] = ("cm^-3", "cm^2/s", "cm/s", "s", "-")
 # residual while every shape in the set is reproducible to a tenth of a percent. Lowering the
 # floor fits all 17 to under 0.7%, and the fits ask for 6-40 cm^2/s.
 # ``standalones/probe_parameter_bounds.py`` re-derives this one bound at a time.
-PARAMETER_LOWER: Tuple[float, ...] = (1e16, 5.0, 200.0, 5e-9, 0.1)
-PARAMETER_UPPER: Tuple[float, ...] = (1e19, 200.0, 1e7, 2.5e-7, 10.0)
-PARAMETER_IS_LOG: Tuple[bool, ...] = (True, True, True, True, True)
+PARAMETER_LOWER: Tuple[float, ...] = (1e16, 5.0, 200.0, 5e-9)
+PARAMETER_UPPER: Tuple[float, ...] = (1e19, 200.0, 1e7, 2.5e-7)
+PARAMETER_IS_LOG: Tuple[bool, ...] = (True, True, True, True)
 
 
 @dataclass(frozen=True)
@@ -60,7 +60,7 @@ class ParameterSpec:
         return lo, hi
 
     def sample(self, n: int, rng: np.random.Generator) -> NDArray[np.float64]:
-        """``(n, 5)`` parameter vectors drawn from the same law the MATLAB script uses."""
+        """``(n, 4)`` parameter vectors drawn from the same law the MATLAB script uses."""
         lo, hi = self._bounds_in_transform_space()
         drawn = lo + (hi - lo) * rng.random((n, self.size))
         return self._invert_transform(drawn)

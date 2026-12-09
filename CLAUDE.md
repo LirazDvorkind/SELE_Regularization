@@ -194,7 +194,7 @@ the L-curve knee by normalized distance to the origin in log-log residual vs. se
 | `src/__init__.py`                             | CONFIG import (avoid circular imports)                                      |
 | `src/optical_constants.py`                    | The one source of optics                                                    |
 | `src/regularization/`                         | The three pipeline solvers, plus `score_model/` and `parametric_model/`     |
-| `src/forward_model/`                          | Python port of the MATLAB SELE simulator and its five-parameter space       |
+| `src/forward_model/`                          | Python port of the MATLAB SELE simulator and its four-parameter space       |
 | `src/test_set/`                               | Builds and loads both ground-truth test sets                                |
 | `src/evaluation/`                             | Compares the methods against the test set; the feasibility demo             |
 | `src/pn_junction/`                            | Drift-diffusion solver, junction SELE, and a synthetic junction measurement |

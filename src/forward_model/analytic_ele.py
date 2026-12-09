@@ -116,8 +116,8 @@ def simulate_ele(
     The result does not depend on ``workers``.
     """
     params = np.atleast_2d(np.asarray(params, dtype=np.float64))
-    if params.shape[1] != 5:
-        raise ValueError(f"expected (n, 5) parameters, got {params.shape}")
+    if params.shape[1] != 4:
+        raise ValueError(f"expected (n, 4) parameters, got {params.shape}")
 
     optics = incident_optics(n_elements)
     return map_curve_blocks(

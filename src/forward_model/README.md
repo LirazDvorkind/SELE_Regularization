@@ -7,19 +7,15 @@ because the parameter-based method needs the physics in two places MATLAB cannot
 building a training set that stores parameters alongside curves, and at inference time, when
 sampled parameters have to become SELE curves inside the Python pipeline.
 
-## The five parameters
+## The four parameters
 
 `parameters.py` is the single definition of what varies, transcribed from the randomisation
 block of `create_training_set.m`. Everything else in the simulator — bandgap narrowing, the
 intrinsic concentration, the Auger and radiative lifetimes, the free-carrier part of the
 extinction coefficient — is derived from the doping rather than sampled independently.
 Free-carrier absorption is scaled linearly in doping from the ellipsometry sample's Drude
-term, which the paper's SI fitted at 1e19 cm^-3. `alpha_scale` is separate from doping: it
-covers how poorly the emission-band absorption is known near the band edge.
-
-Dropping that blend, as was briefly done, leaves the ELE reproducible by refitting
-`alpha_scale` alone but changes the SELE beyond a few micrometres, and forces `alpha_scale`
-to stand in for doping. Training data and test sets must come from the same version of it.
+term, which the paper's SI fitted at 1e19 cm^-3. Training data and test sets must come from
+the same version of that blend.
 
 Normalised space is `[-1, 1]` per parameter, taking a logarithm first -- every parameter is
 now sampled log-uniformly. The bounds are exact rather than estimated, so the transform
@@ -68,7 +64,7 @@ solver drifting apart.
 
 The attenuation-versus-generation distinction matters here as much as in `mesh.py`: `alpha`
 carries the Drude term and sets how fast light dies away, `alpha_b` does not and sets what
-actually emits. The `alpha_scale` parameter multiplies only `alpha`.
+actually emits.
 
 G itself is not reimplemented. `ele.py` takes it from `src/test_set/build_test_set.py`, the
 same operator `src/mesh.py` builds, so a benchmark measures reconstruction error rather than
@@ -79,7 +75,7 @@ exactly why it is checked against the real matrix rather than trusted.
 
 ```bash
 cd "MATLAB SELE Simulation" && matlab -batch export_validation_curves
-python -m src.forward_model.standalones.validate_matlab_port   # 4e-13 vs MATLAB
+python -m src.forward_model.standalones.validate_matlab_port   # 6e-13 vs MATLAB
 python -m src.forward_model.standalones.check_analytic_ele     # 2e-12 between routes
 python -m src.forward_model.standalones.check_dataset          # distribution vs MATLAB curves
 ```

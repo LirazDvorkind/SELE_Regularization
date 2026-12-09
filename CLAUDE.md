@@ -36,6 +36,20 @@ parse with `unexpected EOF while looking for matching`, and the file is left unw
 the Write tool (or Edit) for file content; keep Bash for commands. If a script must be run
 from a temporary file, Write it first, then run it.
 
+### Long-running scripts
+
+Any script run from the shell, foreground or background, should use the CPU fully: run
+independent work in parallel across cores, and vectorise rather than loop where possible.
+Wrap its main loops in `tqdm` so progress and remaining time are visible.
+
+"Fully" means half the machine, not all of it: cap worker pools at `os.cpu_count() // 2` so
+the PC stays usable while the script runs. A worker count alone doesn't enforce that --
+libraries open their own thread pools inside each worker -- so cap the process itself at
+launch: start it confined to half the cores at low priority (on Windows,
+from Git Bash, `cmd //c start "" //b //low //affinity FF python ...`, where `FF` selects 8
+cores; the doubled slashes stop Git Bash rewriting them as paths). Worker
+processes inherit both limits, whatever threads they spawn.
+
 ### Commit messages
 
 One short sentence that captures the gist of the change without glossing over anything
@@ -52,10 +66,6 @@ the next. Worktrees count: don't create one, or the branch it needs, without ask
 ### Tone
 
 These rules shape only the final wording of replies, never reasoning or work products.
-Drop the voice if asked.
-
-Speak as a calm, dry British aide and address the user as "sir", with at most one light
-remark per reply. Accuracy and honesty about uncertainty come first; point out flaws politely.
 
 Lead with the answer, in a few plain sentences unless detail is needed. Explain any jargon.
 No preambles, filler or self-praise. Write prose, without bold "Label. text" paragraphs or
@@ -179,22 +189,22 @@ the L-curve knee by normalized distance to the origin in log-log residual vs. se
 
 ### Where things live
 
-| Path                                   | Role                                                                                         |
-| -------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `src/__init__.py`                      | CONFIG import (avoid circular imports)                                                       |
-| `src/optical_constants.py`             | The one source of optics                                                                     |
-| `src/regularization/`                  | The three pipeline solvers, plus `score_model/` and `parametric_model/`                      |
-| `src/forward_model/`                   | Python port of the MATLAB SELE simulator and its five-parameter space                        |
-| `src/test_set/`                        | Builds and loads both ground-truth test sets                                                 |
-| `src/evaluation/`                      | Compares the methods against the test set; the feasibility demo                              |
-| `src/pn_junction/`                     | Drift-diffusion solver, junction SELE, and a synthetic junction measurement                  |
-| `Data/test_set/`                       | SELE profiles from the paper's figures, each with its G and ELE                              |
-| `Data/test_set_forward_model/`         | SELE profiles made by `src/forward_model/` itself, so no model mismatch                      |
-| `Data/Tamir_paper_SELE_figs/`          | The paper's `.fig` files: test-set profiles and the optical constants                        |
-| `Data/score_model/`, `Data/parametric_model/` | Checkpoints and training sets, tracked by DVC, not git — pull them with DVC          |
-| `MATLAB SELE Simulation/`              | The original MATLAB simulator                                                                |
-| `Papers/`                              | The paper, its SI, the thesis, and the follow-up manuscript                                  |
-| `results/`                             | Generated output, one folder per script                                                      |
+| Path                                          | Role                                                                        |
+| --------------------------------------------- | --------------------------------------------------------------------------- |
+| `src/__init__.py`                             | CONFIG import (avoid circular imports)                                      |
+| `src/optical_constants.py`                    | The one source of optics                                                    |
+| `src/regularization/`                         | The three pipeline solvers, plus `score_model/` and `parametric_model/`     |
+| `src/forward_model/`                          | Python port of the MATLAB SELE simulator and its five-parameter space       |
+| `src/test_set/`                               | Builds and loads both ground-truth test sets                                |
+| `src/evaluation/`                             | Compares the methods against the test set; the feasibility demo             |
+| `src/pn_junction/`                            | Drift-diffusion solver, junction SELE, and a synthetic junction measurement |
+| `Data/test_set/`                              | SELE profiles from the paper's figures, each with its G and ELE             |
+| `Data/test_set_forward_model/`                | SELE profiles made by `src/forward_model/` itself, so no model mismatch     |
+| `Data/Tamir_paper_SELE_figs/`                 | The paper's `.fig` files: test-set profiles and the optical constants       |
+| `Data/score_model/`, `Data/parametric_model/` | Checkpoints and training sets, tracked by DVC, not git — pull them with DVC |
+| `MATLAB SELE Simulation/`                     | The original MATLAB simulator                                               |
+| `Papers/`                                     | The paper, its SI, the thesis, and the follow-up manuscript                 |
+| `results/`                                    | Generated output, one folder per script                                     |
 
 Most folders carry a README for their own detail. Read the test sets through
 `src/test_set/loader.py`, never by parsing their `index.csv` positionally.

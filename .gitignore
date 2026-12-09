@@ -302,3 +302,17 @@ MATLAB SELE Simulation/validation_reference.mat
 
 # Cached score-model solves for src/evaluation/plot_method_comparison.py
 results/method_comparison/.score_cache/
+
+# LaTeX build output (*.log is already ignored above)
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.out
+*.toc
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+reports/**/*.pdf

@@ -66,10 +66,6 @@ the next. Worktrees count: don't create one, or the branch it needs, without ask
 ### Tone
 
 These rules shape only the final wording of replies, never reasoning or work products.
-Drop the voice if asked.
-
-Speak as a calm, dry British aide and address the user as "sir", with at most one light
-remark per reply. Accuracy and honesty about uncertainty come first; point out flaws politely.
 
 Lead with the answer, in a few plain sentences unless detail is needed. Explain any jargon.
 No preambles, filler or self-praise. Write prose, without bold "Label. text" paragraphs or
@@ -193,22 +189,22 @@ the L-curve knee by normalized distance to the origin in log-log residual vs. se
 
 ### Where things live
 
-| Path                                   | Role                                                                                         |
-| -------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `src/__init__.py`                      | CONFIG import (avoid circular imports)                                                       |
-| `src/optical_constants.py`             | The one source of optics                                                                     |
-| `src/regularization/`                  | The three pipeline solvers, plus `score_model/` and `parametric_model/`                      |
-| `src/forward_model/`                   | Python port of the MATLAB SELE simulator and its five-parameter space                        |
-| `src/test_set/`                        | Builds and loads both ground-truth test sets                                                 |
-| `src/evaluation/`                      | Compares the methods against the test set; the feasibility demo                              |
-| `src/pn_junction/`                     | Drift-diffusion solver, junction SELE, and a synthetic junction measurement                  |
-| `Data/test_set/`                       | SELE profiles from the paper's figures, each with its G and ELE                              |
-| `Data/test_set_forward_model/`         | SELE profiles made by `src/forward_model/` itself, so no model mismatch                      |
-| `Data/Tamir_paper_SELE_figs/`          | The paper's `.fig` files: test-set profiles and the optical constants                        |
-| `Data/score_model/`, `Data/parametric_model/` | Checkpoints and training sets, tracked by DVC, not git — pull them with DVC          |
-| `MATLAB SELE Simulation/`              | The original MATLAB simulator                                                                |
-| `Papers/`                              | The paper, its SI, the thesis, and the follow-up manuscript                                  |
-| `results/`                             | Generated output, one folder per script                                                      |
+| Path                                          | Role                                                                        |
+| --------------------------------------------- | --------------------------------------------------------------------------- |
+| `src/__init__.py`                             | CONFIG import (avoid circular imports)                                      |
+| `src/optical_constants.py`                    | The one source of optics                                                    |
+| `src/regularization/`                         | The three pipeline solvers, plus `score_model/` and `parametric_model/`     |
+| `src/forward_model/`                          | Python port of the MATLAB SELE simulator and its five-parameter space       |
+| `src/test_set/`                               | Builds and loads both ground-truth test sets                                |
+| `src/evaluation/`                             | Compares the methods against the test set; the feasibility demo             |
+| `src/pn_junction/`                            | Drift-diffusion solver, junction SELE, and a synthetic junction measurement |
+| `Data/test_set/`                              | SELE profiles from the paper's figures, each with its G and ELE             |
+| `Data/test_set_forward_model/`                | SELE profiles made by `src/forward_model/` itself, so no model mismatch     |
+| `Data/Tamir_paper_SELE_figs/`                 | The paper's `.fig` files: test-set profiles and the optical constants       |
+| `Data/score_model/`, `Data/parametric_model/` | Checkpoints and training sets, tracked by DVC, not git — pull them with DVC |
+| `MATLAB SELE Simulation/`                     | The original MATLAB simulator                                               |
+| `Papers/`                                     | The paper, its SI, the thesis, and the follow-up manuscript                 |
+| `results/`                                    | Generated output, one folder per script                                     |
 
 Most folders carry a README for their own detail. Read the test sets through
 `src/test_set/loader.py`, never by parsing their `index.csv` positionally.

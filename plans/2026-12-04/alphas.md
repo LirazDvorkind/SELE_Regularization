@@ -69,9 +69,26 @@ The questions that remain:
 3. If we only ever analyse wafers like the paper's, should we keep the measured α unscaled and treat doping as known near 1e19?
 4. The manuscript's generation lacks the α_b/α prefactor that SI eq. S4.1 has. Which is intended for the analytic model? Above the gap the two differ by a few percent at most, but they should be consistent.
 
-## 5. Email to Gideon (draft bullets)
+## 5. Where the sources disagree or are silent
 
-- **Opening line:** we are removing the `alpha_scale` parameter, since it isn't in the derivation, and want to stay strictly with the equations. Before retraining, a few questions about the absorption coefficients.
+These are differences between the equation sources: Gideon's wafer derivation, the Zohara manuscript, and the paper with its SI and the thesis. Each item says what each source does and where to look, so you can decide whether you can settle it yourself or need to ask Gideon. The code column says what our simulator does today.
+
+| # | Point | Gideon's derivation | Zohara manuscript | Paper / SI / thesis | Our code |
+|---|---|---|---|---|---|
+| A | Which k the escape α comes from (with or without Drude) | Writes α for escape (eq. 16–19), α_b for emission; doesn't say which k gives α | Defines α = 4πk/λ from ellipsometry (methods) without saying which k; uses α_em and α_ex "from the same measurement" | α includes free-carrier absorption (paper §2.2; SI §S2) | With-Drude k, blended by doping |
+| B | How α depends on doping | Not addressed (one uniform wafer) | Not addressed | One wafer; Drude term set at 1e19 as an input (SI Table S2.1) | Linear blend k_bulk + (k − k_bulk)·p0/1e19 — our own addition |
+| C | α_b/α prefactor in generation from incident light | Not applicable: the SELE is derived per unit generation at one depth (a delta-function source), so there is no incident-light profile | G = α_ex·e^(−α_ex x), no prefactor | Prefactor present (SI eq. S4.1; thesis eq. 2.23) | Prefactor present |
+| D | Photon recycling (re-absorbed emission creating new carriers) | Assumed absent (assumptions list) | Same as the derivation | Included, iteratively (paper text after eq. 9; SI §S4) | Absent |
+| E | Escape angle | Narrow escape cone, cos θ ≈ 1 (eq. 29) | Same as the derivation | Full angular integral (paper eq. 10) | Narrow cone, 1 − cos θ_c factor |
+| F | Reflections at the back surface | Ignored: wafer much thicker than the absorption depth (before eq. 16) | Same as the derivation | Included, with front and back reflectance and wafer thickness (SI eq. S4.10) | Ignored |
+
+A and B are the ones that bear on α directly and go into the email. C is only a question for the manuscript's version of the ELE, since our G follows the SI. D, E and F are deliberate simplifications of the analytic derivation rather than contradictions. They are listed because "100% true to the equations" means true to the derivation, not to the paper's full simulation, and they matter most where α is small: in the long-wavelength tail that carries light out from deep in the wafer.
+
+## 6. Email to Gideon (draft bullets)
+
+- **What `alpha_scale` was:** a fifth parameter in the simulator, a factor between 0.1 and 10 multiplying the absorption coefficient of the emitted light (the self-absorption α), drawn randomly per training curve and inferred by the network alongside doping, D, S and τ.
+- **Why it was added:** the original `calc_Sp2.m` carries a note that α is calculated from the optical constants and should instead be found as part of the learning. The reasoning was that band-edge absorption, where the PL is emitted, is weak and poorly pinned down by ellipsometry.
+- **Why it is being removed:** it is not in the derivation. It also scales self-absorption without scaling the emission rate, which uses α_b, so the simulated material absorbs its own light more or less without emitting more or less. Its tenfold range either way is far wider than any plausible ellipsometry error. And in practice it traded off against doping, acting as a stand-in for doping rather than a physical quantity. From now on the model stays strictly with the derivation's equations, so before retraining, a few questions about the absorption coefficients.
 - **Q1, which α escapes:** in the derivation the emission rate uses α_b and the escape factor uses α. Should that escape α include free-carrier absorption, i.e. come from the with-Drude k?
 - **Q2, α at other dopings:** the simulator covers doping from 1e16 to 1e19, but the optical constants come from one wafer with the Drude term set at 1e19. For other dopings, should free-carrier absorption scale with doping? If yes, is a simple proportional scaling acceptable, or should the Drude term be recomputed per doping, with mobility that changes with doping?
 - **Q3, or keep it simple:** if we only analyse wafers like the paper's, should we just use the measured α as is and fix the doping near 1e19?

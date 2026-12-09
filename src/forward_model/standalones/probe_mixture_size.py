@@ -12,7 +12,7 @@ has actually captured the shape should approach a large fraction of that.
 
 Mixtures here are fitted by k-means plus a Gaussian per cluster rather than by EM. The
 question is how finely the sheet has to be tiled for flat tiles to follow it, and hard
-assignment answers that directly without EM's sensitivity to initialisation.
+assignment answers that directly without EM's sensitivity to initialization.
 
     python -m src.forward_model.standalones.probe_mixture_size --curve srv_1e5
 """
@@ -43,22 +43,22 @@ def _residuals(params, measured):
 
 
 def _kmeans(points: NDArray[np.float64], k: int, rng, iterations: int = 60):
-    centres = points[rng.choice(len(points), size=1)]
-    while len(centres) < k:
-        distance = np.min(((points[:, None, :] - centres[None]) ** 2).sum(-1), axis=1)
+    centers = points[rng.choice(len(points), size=1)]
+    while len(centers) < k:
+        distance = np.min(((points[:, None, :] - centers[None]) ** 2).sum(-1), axis=1)
         total = distance.sum()
         probability = distance / total if total > 0 else None
-        centres = np.vstack([centres, points[rng.choice(len(points), p=probability)]])
+        centers = np.vstack([centers, points[rng.choice(len(points), p=probability)]])
 
     labels = np.zeros(len(points), dtype=int)
     for _ in range(iterations):
-        new = np.argmin(((points[:, None, :] - centres[None]) ** 2).sum(-1), axis=1)
+        new = np.argmin(((points[:, None, :] - centers[None]) ** 2).sum(-1), axis=1)
         if np.array_equal(new, labels):
             break
         labels = new
         for j in range(k):
             if (labels == j).any():
-                centres[j] = points[labels == j].mean(axis=0)
+                centers[j] = points[labels == j].mean(axis=0)
     return labels
 
 

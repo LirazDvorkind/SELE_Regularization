@@ -5,7 +5,7 @@ existing measurement wavelengths. It ignores the thesis cell's window, back-surf
 mirror and interference (the repo has no transfer-matrix optics).
 
 The data are generated on a finer mesh than any method inverts on, so no method is handed its
-own discretisation of the forward model.
+own discretization of the forward model.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ INVERSION_SPACING_CM = 1e-6
 
 class Operator(NamedTuple):
     edges_cm: NDArray[np.float64]
-    centres_cm: NDArray[np.float64]
+    centers_cm: NDArray[np.float64]
     G: NDArray[np.float64]           # (wavelengths, elements); ELE = G @ SELE
     wavelength_nm: NDArray[np.float64]
 

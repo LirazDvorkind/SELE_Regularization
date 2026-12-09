@@ -17,7 +17,7 @@ disappears before it is ever allocated:
               = c_l (1 - e^{-a_l h}) e^{-beta h/2} (1 - e^{-a_l W} e^{-beta W})
                                                  / (1 - e^{-a_l h} e^{-beta h})
 
-Every exponential factorises across the two indices, so nothing transcendental is evaluated
+Every exponential factorizes across the two indices, so nothing transcendental is evaluated
 on the full three-index tensor -- only multiplications.
 
 This is exact rather than an approximation: it is the same sum the mesh version computes, so
@@ -39,7 +39,7 @@ from src.forward_model.sele_simulator import curve_terms
 from src.optical_constants import extinction_at
 
 # The cost of this routine does not depend on the mesh at all, so there is no reason to
-# economise: a million elements sits within 1e-7 of the continuum limit, where 8000 is off by
+# economize: a million elements sits within 1e-7 of the continuum limit, where 8000 is off by
 # 2e-3 and the 500-element solver mesh by about 50%.
 DEFAULT_ELEMENTS = 1_000_000
 
@@ -60,7 +60,7 @@ def incident_optics(n_elements: int) -> IncidentOptics:
     k, k_bulk = extinction_at(wavelengths)
     alpha = 4.0 * np.pi * k / (wavelengths * 1e-7)
 
-    # Only the wafer depth is needed, so take it from the same helper without materialising
+    # Only the wafer depth is needed, so take it from the same helper without materializing
     # a million edges.
     width = float(solver_mesh_edges(1)[-1])
     spacing = width / n_elements

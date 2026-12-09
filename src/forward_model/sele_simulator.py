@@ -1,4 +1,4 @@
-"""Vectorised NumPy port of ``calc_Sp2.m`` / ``compute_sele_curve.m``.
+"""Vectorized NumPy port of ``calc_Sp2.m`` / ``compute_sele_curve.m``.
 
 ``Sp(E_emit, x)`` is the probability that a carrier generated at depth ``x`` leaves the wafer
 as a photon of emission energy ``E_emit``. SELE is its integral over the emission band.
@@ -56,7 +56,7 @@ class EmissionBand(NamedTuple):
 
 
 def fresnel_transmission(n_incident: NDArray[np.float64]) -> NDArray[np.float64]:
-    """``Fresnel.m`` at normal incidence into vacuum: both polarisations collapse to one term."""
+    """``Fresnel.m`` at normal incidence into vacuum: both polarizations collapse to one term."""
     n_incident = np.asarray(n_incident, dtype=np.float64)
     reflectance = ((n_incident - 1.0) / (n_incident + 1.0)) ** 2
     return 1.0 - reflectance

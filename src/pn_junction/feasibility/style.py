@@ -1,4 +1,4 @@
-"""Shared look of the junction feasibility figures (Okabe-Ito colours)."""
+"""Shared look of the junction feasibility figures (Okabe-Ito colors)."""
 
 from pathlib import Path
 

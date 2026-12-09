@@ -54,11 +54,11 @@ if __name__ == "__main__":
 
         W = 30e-4  # cm
         x_res = G.shape[1]
-        z_centres = np.linspace(0, W, x_res) * 1e4  # µm
+        z_centers = np.linspace(0, W, x_res) * 1e4  # µm
         fig, (ax, ax_zoom) = plt.subplots(1, 2, figsize=(12, 5))
         for a in (ax, ax_zoom):
-            a.plot(z_centres, S_est, label='SELE (reconstructed)')
-            a.plot(z_centres, S_gt, 'k--', label='SELE ground truth')
+            a.plot(z_centers, S_est, label='SELE (reconstructed)')
+            a.plot(z_centers, S_gt, 'k--', label='SELE ground truth')
             a.set_xlabel('z $[\\mu m]$')
             a.set_ylabel('SELE')
         ax.set_title("SELE vs Ground Truth")

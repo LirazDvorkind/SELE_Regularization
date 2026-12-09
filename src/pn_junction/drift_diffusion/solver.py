@@ -30,7 +30,7 @@ MAX_NEWTON_ITERATIONS = 100
 
 
 @dataclass(frozen=True)
-class Discretisation:
+class Discretization:
     x: NDArray[np.float64]           # (N,) node positions, cm
     h: NDArray[np.float64]           # (N-1,) edge lengths
     volume: NDArray[np.float64]      # (N,) control-volume lengths
@@ -39,7 +39,7 @@ class Discretisation:
     mu_p: NDArray[np.float64]
 
 
-def discretise(device: PNJunction, x: NDArray[np.float64]) -> Discretisation:
+def discretize(device: PNJunction, x: NDArray[np.float64]) -> Discretization:
     x = np.asarray(x, dtype=np.float64)
     h = np.diff(x)
     if np.any(h <= 0):
@@ -56,7 +56,7 @@ def discretise(device: PNJunction, x: NDArray[np.float64]) -> Discretisation:
     doping /= volume
 
     m = device.material
-    return Discretisation(x, h, volume, doping,
+    return Discretization(x, h, volume, doping,
                           m.electron_mobility(total_doping), m.hole_mobility(total_doping))
 
 
@@ -153,10 +153,10 @@ class _Fields:
     r_u: NDArray[np.float64]
     r_a: NDArray[np.float64]
     r_b: NDArray[np.float64]
-    flux_scale: NDArray[np.float64]  # magnitude of the cancelling terms in each edge flux
+    flux_scale: NDArray[np.float64]  # magnitude of the canceling terms in each edge flux
 
 
-def _evaluate(disc: Discretisation, device: PNJunction, u, a, b) -> _Fields:
+def _evaluate(disc: Discretization, device: PNJunction, u, a, b) -> _Fields:
     m = device.material
     vt, ni = m.thermal_voltage, m.ni
     n = ni * np.exp(u - a)
@@ -198,7 +198,7 @@ def _evaluate(disc: Discretisation, device: PNJunction, u, a, b) -> _Fields:
     )
 
 
-def _contact_values(disc: Discretisation, device: PNJunction, applied_voltage: float):
+def _contact_values(disc: Discretization, device: PNJunction, applied_voltage: float):
     """Ohmic contacts: neutral and in equilibrium with their own Fermi level."""
     m = device.material
     vt = m.thermal_voltage
@@ -208,7 +208,7 @@ def _contact_values(disc: Discretisation, device: PNJunction, applied_voltage: f
     return u, phi
 
 
-def residual_and_jacobian(disc: Discretisation, device: PNJunction,
+def residual_and_jacobian(disc: Discretization, device: PNJunction,
                           z: NDArray[np.float64], generation: NDArray[np.float64],
                           applied_voltage: float):
     """Residual F(z) and sparse Jacobian for ``z = [u, a, b]`` (each scaled by Vt)."""
@@ -365,7 +365,7 @@ def solve_equilibrium(device: PNJunction,
                       mesh: Optional[NDArray[np.float64]] = None) -> DeviceState:
     """Dark, zero bias: nonlinear Poisson with flat quasi-Fermi levels."""
     x = device.build_mesh() if mesh is None else np.asarray(mesh, dtype=np.float64)
-    disc = discretise(device, x)
+    disc = discretize(device, x)
     N = x.size
     u0 = np.arcsinh(disc.doping / (2.0 * device.material.ni))
     z0 = np.concatenate([u0, np.zeros(N), np.zeros(N)])
@@ -391,7 +391,7 @@ def solve(device: PNJunction, applied_voltage: float = 0.0,
         initial = solve_equilibrium(device, mesh)
     elif mesh is not None and not np.array_equal(mesh, initial.x_cm):
         raise ValueError("initial state lives on a different mesh")
-    disc = discretise(device, initial.x_cm)
+    disc = discretize(device, initial.x_cm)
 
     g_start, g_end = initial.generation, _generation_on_mesh(generation, initial.x_cm)
     v_start = initial.applied_voltage

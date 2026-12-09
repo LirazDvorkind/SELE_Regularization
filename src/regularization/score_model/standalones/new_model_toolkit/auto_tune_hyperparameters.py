@@ -9,7 +9,7 @@ x 100 curves = 5,400 full solves), this recommends ``LR_MAX`` and ``REG_WEIGHT``
              momentum-amplified step moves S_norm by ~TARGET_NORM_STEP of its range.
              This is what makes the LR ladder auto-adapt to any newly trained model.
 
-  Phase A  - LR range test: short solves across a geometric ladder centred on the seed,
+  Phase A  - LR range test: short solves across a geometric ladder centered on the seed,
              find the largest LR that stays stable (no ground truth needed), and back off
              by LR_SAFETY_FACTOR.
 
@@ -89,7 +89,7 @@ TARGET_NORM_STEP = 0.02     # desired first-step motion in normalized [-1,1] spa
 # stable solve drives it below that. True divergence makes the residual EXPLODE by orders of
 # magnitude (e.g. 1e2 -> 1e12), leaving a huge gap between "slow but stable" (~O(1)) and
 # "diverged" (>>1). Put the threshold in that gap: high enough that an under-converged-but-
-# stable short run (residual a few x the baseline) is not mislabelled, low enough to catch any
+# stable short run (residual a few x the baseline) is not mislabeled, low enough to catch any
 # real explosion. Detection is scale-free, so this transfers across models/datasets.
 DIVERGE_RESID = 10.0        # normalized residual above this (or non-finite) = diverged/unstable
 

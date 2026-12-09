@@ -7,7 +7,7 @@ The error is ||x - ref|| / ||ref|| in percent.
 
 - SELE: against the ground truth over 0-30 um, the range every method reconstructs.
 - ELE: against the measured (native-mesh) ELE, with every reconstruction pushed through
-  one shared fine-mesh G. Each method's own operator would fold its own discretisation error
+  one shared fine-mesh G. Each method's own operator would fold its own discretization error
   into the score; the shared one keeps the comparison on equal terms. Its floor -- the true
   SELE pushed through the same G -- is reported alongside, so a method cannot look better
   than the operator allows.

@@ -1,11 +1,11 @@
 """Does the degenerate set differ where the measurement can see, or only deeper?
 
-G is blind past a few micrometres, so parameter sets that agree near the surface and differ
+G is blind past a few micrometers, so parameter sets that agree near the surface and differ
 only in the deep tail are expected and harmless. The question this script answers is the
 other one: among the parameter vectors that reproduce a measurement equally well, how much do
-their SELE profiles disagree *inside* the first few micrometres, where SRV is read off.
+their SELE profiles disagree *inside* the first few micrometers, where SRV is read off.
 
-It also reports whether that set is straight or curved in normalised parameter space, which
+It also reports whether that set is straight or curved in normalized parameter space, which
 is what decides whether a single Gaussian could describe it at all.
 
     python -m src.forward_model.standalones.probe_ridge --curve srv_1e5
@@ -55,8 +55,8 @@ def _straightness(normalized: NDArray[np.float64]) -> str:
     Gaussian head was the right choice; if it takes several, the set is bent and no single
     Gaussian can sit on it without also covering the space it curves around.
     """
-    centred = normalized - normalized.mean(axis=0)
-    variance = np.linalg.svd(centred, compute_uv=False) ** 2
+    centered = normalized - normalized.mean(axis=0)
+    variance = np.linalg.svd(centered, compute_uv=False) ** 2
     share = np.cumsum(variance / variance.sum())
     return "  ".join(f"{k}D {share[k - 1] * 100:5.1f}%" for k in range(1, 4))
 
@@ -81,7 +81,7 @@ def probe(curve_id: str, spec: ParameterSpec, seed: int = 11) -> None:
           f"(worst of them {residuals[members].max() * 100:.3f}%)")
 
     normalized = spec.to_normalized(selected)
-    print(f"  parameter spread (normalised, min..max of a [-1,1] box):")
+    print(f"  parameter spread (normalized, min..max of a [-1,1] box):")
     for i, name in enumerate(PARAMETER_NAMES):
         column = normalized[:, i]
         print(f"    {name:<12} {column.min():+.2f} .. {column.max():+.2f}"

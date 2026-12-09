@@ -2,7 +2,7 @@
 
 Reconstructs the Spatial External Luminescence Efficiency (SELE) depth profile of a GaAs sample
 from its External Luminescence Efficiency (ELE) measurement. That is an ill-posed inverse
-problem, and the repo holds several ways of solving it: Tikhonov regularisation on a
+problem, and the repo holds several ways of solving it: Tikhonov regularization on a
 non-uniform mesh, total variation, a score-based diffusion prior, and a parametric model that
 infers the simulator's physical parameters instead of the curve.
 

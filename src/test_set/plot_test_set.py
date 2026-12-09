@@ -50,13 +50,13 @@ def plot_test_set(save: bool = True) -> None:
 
 
 def _plot_sweep(axis, curves, colorbar_label: str, log_param: bool) -> None:
-    """Draw one parameter sweep, colouring by the swept value on a perceptual colormap."""
+    """Draw one parameter sweep, coloring by the swept value on a perceptual colormap."""
     values = np.array([c.param_value for c in curves], dtype=float)
     scaled = np.log10(values) if log_param else values
     normalized = (scaled - scaled.min()) / np.ptp(scaled)
     colormap = plt.get_cmap("viridis")
 
-    # Dashes vary alongside hue so the sweep stays readable without colour.
+    # Dashes vary alongside hue so the sweep stays readable without color.
     dash_styles = ["-", "--", "-.", ":"]
     for index, (curve, shade) in enumerate(zip(curves, normalized)):
         axis.plot(curve.z_cm * _CM_TO_UM, curve.sele,

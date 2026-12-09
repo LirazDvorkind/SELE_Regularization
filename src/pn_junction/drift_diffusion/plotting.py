@@ -12,7 +12,7 @@ from matplotlib.figure import Figure
 from src.pn_junction.drift_diffusion.solver import DeviceState
 
 # Okabe-Ito
-BLUE, VERMILION, SKY, ORANGE, GREEN, PURPLE, GREY = (
+BLUE, VERMILION, SKY, ORANGE, GREEN, PURPLE, GRAY = (
     "#0072B2", "#D55E00", "#56B4E9", "#E69F00", "#009E73", "#CC79A7", "#999999")
 
 
@@ -21,7 +21,7 @@ def _um(x_cm):
 
 
 def _mark_junction(ax: Axes, state: DeviceState) -> None:
-    ax.axvline(_um(state.device.junction_cm), color=GREY, ls=":", lw=1)
+    ax.axvline(_um(state.device.junction_cm), color=GRAY, ls=":", lw=1)
 
 
 def plot_band_diagram(state: DeviceState, ax: Optional[Axes] = None,
@@ -33,7 +33,7 @@ def plot_band_diagram(state: DeviceState, ax: Optional[Axes] = None,
     ax.plot(x, state.efn_ev, color=SKY, ls="--", lw=1.6, label=r"$E_{Fn}$")
     ax.plot(x, state.efp_ev, color=ORANGE, ls="-.", lw=1.6, label=r"$E_{Fp}$")
     if show_intrinsic:
-        ax.plot(x, state.ei_ev, color=GREY, ls=":", lw=1, label=r"$E_i$")
+        ax.plot(x, state.ei_ev, color=GRAY, ls=":", lw=1, label=r"$E_i$")
     _mark_junction(ax, state)
     ax.set_xlabel(r"Depth $x$ ($\mu$m)")
     ax.set_ylabel("Energy (eV)")

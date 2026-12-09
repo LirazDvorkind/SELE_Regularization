@@ -42,7 +42,7 @@ def main():
     ax.plot(voltages, j_lit * 1e3, color=plotting.VERMILION, ls="-", marker="o", ms=3,
             label="illuminated")
     ax.plot(voltages, j_dark * 1e3, color=plotting.BLUE, ls="--", marker="s", ms=3, label="dark")
-    ax.axhline(0, color=plotting.GREY, lw=0.8)
+    ax.axhline(0, color=plotting.GRAY, lw=0.8)
     ax.set_ylim(1.5 * j_lit.min() * 1e3, -1.5 * j_lit.min() * 1e3)
     ax.set_xlabel(r"$V_a$ (V)")
     ax.set_ylabel(r"$J$ (mA/cm$^2$)")

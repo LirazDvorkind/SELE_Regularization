@@ -71,21 +71,21 @@ def plot_lcurve(seminorms: Sequence[float], residuals: Sequence[float], kappa_va
     plt.show(block=False)
 
 
-def plot_sele(z_centres, S_mean, S_std, sele_gt, z_gt, *, gt_label: str = "default",
+def plot_sele(z_centers, S_mean, S_std, sele_gt, z_gt, *, gt_label: str = "default",
               zoom_microns: float = 5.0, save: bool = False):
-    mask = z_gt <= np.max(z_centres)
+    mask = z_gt <= np.max(z_centers)
     sele_gt = sele_gt[mask]
     z_gt = z_gt[mask]
 
-    z_centres_um = np.asarray(z_centres) * 1e4
+    z_centers_um = np.asarray(z_centers) * 1e4
     z_gt_um = z_gt * 1e4
     S_mean = np.asarray(S_mean)
 
     fig, (ax, ax_zoom) = plt.subplots(1, 2, figsize=(12, 5))
 
     for a in (ax, ax_zoom):
-        a.plot(z_centres_um, S_mean, label='SELE (reconstructed)')
-        a.fill_between(z_centres_um,
+        a.plot(z_centers_um, S_mean, label='SELE (reconstructed)')
+        a.fill_between(z_centers_um,
                         S_mean - S_std,
                         S_mean + S_std,
                         alpha=0.3, label=r'$\pm 1\,\sigma$')
@@ -130,7 +130,7 @@ def plot_interpolation_check(
         *,
         save: bool = False
 ) -> None:
-    # plot against left edges (no centre shift)
+    # plot against left edges (no center shift)
     fig = plt.figure()
     plt.plot(z_old * 1e4, G_old[wav_idx], "o-", label="original G")
     plt.plot(z_new * 1e4, G_new[wav_idx], ".-", label="interpolated G")

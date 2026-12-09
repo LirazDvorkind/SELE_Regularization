@@ -16,9 +16,9 @@ A `.fig` is a MAT-file holding one `hgS_070000` handle-graphics struct; line dat
 |------|----------|----------|
 | `SELE_w_PR_vs_SRV.fig` | 6 SELE(z) profiles, 36 pts, SRV sweep with photon recycling | `srv_*` test curves |
 | `SELE_W_2.FIG` | 11 SELE(z) profiles, 57 pts, **SRH-lifetime** sweep + inset | `tau_*` test curves |
-| `SELE_at_x=0_vs_SRV_blue.fig` | SELE(z=0) vs SRV, plus one marker per simulated SRV | labelling the `srv_*` curves |
+| `SELE_at_x=0_vs_SRV_blue.fig` | SELE(z=0) vs SRV, plus one marker per simulated SRV | labeling the `srv_*` curves |
 | `Optical constants GaAs.fig` | n and k, 601 pts over 191–990 nm, with and without Drude | every G matrix, via `src/optical_constants.py` |
-| `Optics results corrected PL.fig` | measured + modelled reflectance, transmittance, front/back PL | nothing (yet) |
+| `Optics results corrected PL.fig` | measured + modeled reflectance, transmittance, front/back PL | nothing (yet) |
 
 ## Traps worth knowing before re-deriving any of this
 
@@ -35,7 +35,7 @@ A `.fig` is a MAT-file holding one `hgS_070000` handle-graphics struct; line dat
 - **`Optics results corrected PL.fig` is MAT v7.3 (HDF5)** and will not open with
   `read_fig`/`loadmat`; it needs `h5py`, which is deliberately *not* a project dependency. It
   was inspected once and holds no SELE and no optical constants, so nothing needs it. Its
-  reflectance is not required either: the forward model normalises by the absorbed flux, so
+  reflectance is not required either: the forward model normalizes by the absorbed flux, so
   reflectance cancels out.
 - **`Optical constants GaAs.fig` is bit-identical** to
   `MATLAB SELE Simulation/optical_constnats_w_wo_Drude.mat` (same 601-point grid, zero

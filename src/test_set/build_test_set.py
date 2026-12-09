@@ -212,7 +212,7 @@ def edges_from_samples(z_cm: NDArray[np.float64]) -> NDArray[np.float64]:
     """Turn sample positions into mesh edges, so G's columns line up with the SELE values.
 
     G is defined per *element*, but the figures give SELE sampled *at* depths. Placing the
-    edges midway between consecutive samples keeps element i centred on sample i; the front
+    edges midway between consecutive samples keeps element i centered on sample i; the front
     edge is pinned to the surface and the back edge mirrors the last half-step.
     """
     z_cm = np.asarray(z_cm, dtype=np.float64)
@@ -260,14 +260,14 @@ def solver_mesh_edges(resolution: int) -> NDArray[np.float64]:
 
 
 def resample_to_edges(curve: TestCurve, z_edges_cm: NDArray[np.float64]) -> NDArray[np.float64]:
-    """The curve's SELE at the element centres of another mesh -- interpolated by depth.
+    """The curve's SELE at the element centers of another mesh -- interpolated by depth.
 
-    The first centre sits half an element deep, so the surface sample of a figure profile
+    The first center sits half an element deep, so the surface sample of a figure profile
     (5 nm) is below the finest solver element and cannot be represented; the value there is
     an interpolation between the surface and the next sample, not the surface value itself.
     """
-    z_centres = 0.5 * (z_edges_cm[:-1] + z_edges_cm[1:])
-    return np.interp(z_centres, curve.z_cm, curve.sele)
+    z_centers = 0.5 * (z_edges_cm[:-1] + z_edges_cm[1:])
+    return np.interp(z_centers, curve.z_cm, curve.sele)
 
 
 def simulate_ele(curve: TestCurve) -> NDArray[np.float64]:
@@ -315,7 +315,7 @@ def _write(curves: List[TestCurve]) -> None:
 
 
 def _save_native_G(relative_directory: Path, curve: TestCurve) -> str:
-    """Honour the curve's ``G_storage`` choice; return its path relative to ``Data/``.
+    """Honor the curve's ``G_storage`` choice; return its path relative to ``Data/``.
 
     A ``COMPUTED`` curve writes nothing and gets an empty path -- the loader rebuilds its G
     through this same module, so the stored and computed paths cannot drift apart.

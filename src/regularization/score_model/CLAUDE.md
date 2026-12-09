@@ -1,26 +1,5 @@
 # Score model (MODEL_SCORE_GRAD)
 
-## Solver Algorithm
-
-`solve_gradient_descent()` in `score_model_grad.py` runs Nesterov Accelerated Gradient
-descent in normalized space (`S_norm ∈ [-1, 1]^M`). At each step it evaluates gradients at
-the NAG lookahead point, combining a data-fidelity gradient (`2*G_norm.T @ (G_norm@S_phys -
-B_norm)`, chain-ruled into normalized space) with an adaptively-weighted score-network
-prediction (see Adaptive Weighting below) into one update, applied via momentum. The
-diffusion time fed to the score network and the LR/REG_WEIGHT magnitudes are annealed over
-the run (schedules are implementation details — see the function for the current form).
-Optimization can start from random noise or from an optional warm start (e.g. a TV
-solution). Stopping is early-exit on data-residual convergence or divergence, capped by
-`MAX_STEPS`. Read the function directly for exact step order and constants — it changes
-as the solver is tuned.
-
-## Normalization
-
-The solver works in normalized space where S_norm ∈ [-1, 1]:
-- `norm_scale = 2.0 / (d_max - d_min)` (from checkpoint training data range)
-- `S_physical = (S_norm + 1) / norm_scale + d_min`
-- G and B are also normalized by `1/mean(|G|)` for numerical stability
-
 ## Adaptive Weighting
 
 The score network outputs O(1) vectors (normalized data), while the data gradient magnitude depends on G's scale (can be 1e-10 to 1e+5). The adaptive factor ensures REG_WEIGHT controls the *ratio* between data fidelity and prior trust, regardless of absolute magnitudes.

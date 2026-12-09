@@ -5,7 +5,7 @@ The best-fitting draws for those curves sit hard against the lower bounds of ``D
 one bound at a time and reports the best residual reachable for a few representative curves,
 so the responsible bound is identified rather than guessed at.
 
-The bounds in ``parameters.py`` are transcribed from the randomisation block of
+The bounds in ``parameters.py`` are transcribed from the randomization block of
 ``create_training_set.m``. That is a choice about what to put in a training set, not a
 statement about what a wafer can do, so it is fair game to question.
 

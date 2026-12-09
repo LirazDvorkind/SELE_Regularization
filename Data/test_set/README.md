@@ -38,7 +38,7 @@ demand in ~0.5 s instead.
 Each curve *declares* which applies, rather than leaving it to be inferred from a missing
 file: `TestCurve.G_storage` is a `GStorage` of `FILE` or `COMPUTED`, and `index.csv` carries
 it in a `G_storage` column. `load_native_G` dispatches on that value and raises on anything
-it does not recognise; either path returns a bit-identical matrix.
+it does not recognize; either path returns a bit-identical matrix.
 
 **Solver-mesh G is shared.** On a fixed mesh it depends only on the optics, so it is
 identical for every curve and stored once instead of eighteen times. `500` is the score
@@ -118,7 +118,7 @@ Caveats when scoring reconstructions:
   the harder, more honest target: it was generated on the native mesh and sits ~2% away
   (up to 10%, and 41% at the shortest wavelength for `paper_gt`), a bias no solver can fit
   away.
-- **The surface value is not representable.** The first element centre of the 500-point mesh
+- **The surface value is not representable.** The first element center of the 500-point mesh
   is at 0.03 µm, deeper than the figures' 0.005 µm surface sample, so `sele_500[0]` is an
   interpolated value rather than SELE(z=0), which matters because SRV is read off exactly
   that point. Truncation at 30 µm, by contrast, is free for the ELE (it changes it by exactly

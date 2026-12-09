@@ -1,6 +1,6 @@
 """From an ELE measurement to a family of plausible SELE curves.
 
-The network gives a Gaussian over normalised D, S and tau for a stated doping. Everything
+The network gives a Gaussian over normalized D, S and tau for a stated doping. Everything
 after that is physics: draw parameter vectors, give each its own doping drawn around the
 stated one with the error the network was trained with, run the simulator, and the result is
 an ensemble of real profiles, so whatever is read off it stays physically admissible no matter
@@ -87,9 +87,9 @@ def predict_posterior(
         ele: NDArray[np.float64],
         doping: float,
 ) -> Tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """``(mean, covariance)`` over all *normalised* simulator parameters for one measurement.
+    """``(mean, covariance)`` over all *normalized* simulator parameters for one measurement.
 
-    The doping is centred on the stated value with the training-time error as its spread,
+    The doping is centered on the stated value with the training-time error as its spread,
     uncorrelated with the rest; the network supplies D, S and tau.
     """
     x = feat.transform(np.atleast_2d(ele), [doping], model.input_mode, model.input_stats)
@@ -130,7 +130,7 @@ def sample_sele(
     sele = simulate_sele(params, z_cm)
 
     # The refit is the closed-form ELE, not G applied to the display mesh. Folding the
-    # coarse-mesh discretisation error (around 50% at 500 elements) into the refit would put a
+    # coarse-mesh discretization error (around 50% at 500 elements) into the refit would put a
     # floor under the residual that has nothing to do with how good the posterior is.
     ele_refit = simulate_ele(params)
 
@@ -172,7 +172,7 @@ def ele_residual(ensemble: SeleEnsemble, measured_ele: NDArray[np.float64]) -> f
 
     What you get by taking the median curve at face value. It is not the best fit available:
     the forward model is nonlinear, so the curve from the median parameters and the median of
-    the curves are different objects, and neither minimises the residual.
+    the curves are different objects, and neither minimizes the residual.
     """
     measured = np.asarray(measured_ele, dtype=np.float64).ravel()
     predicted = np.median(ensemble.ele, axis=0)
@@ -217,7 +217,7 @@ def band_report(ensemble: SeleEnsemble) -> str:
     """Width of the 68% SELE band relative to the median, by depth zone.
 
     A posterior can fit the measurement perfectly and still be useless if the bands are wide
-    everywhere; the feasibility work predicted exactly that beyond a few micrometres.
+    everywhere; the feasibility work predicted exactly that beyond a few micrometers.
     """
     low, median, high = (ensemble.percentile(q) for q in (15.865, 50.0, 84.135))
     relative = np.divide(high - low, np.abs(median),

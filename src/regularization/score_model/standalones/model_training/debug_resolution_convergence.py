@@ -32,7 +32,7 @@ W = 30e-4  # device width [cm], matches both d32 and d500 presets
 RESOLUTIONS   = [int(r) for r in np.linspace(500, 10000, 7)]  # [500, 2083, 3667, 5250, 6833, 8417, 10000]
 CURVE_INDICES = [0, 1, 10, 50]
 
-# Wong colorblind-safe palette (7 colours, one per resolution)
+# Wong colorblind-safe palette (7 colors, one per resolution)
 COLORS      = ["#000000", "#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00"]
 LINESTYLES  = ["solid", "dashed", "dotted", "dashdot", (0,(3,1,1,1)), "dashed", "dotted"]
 

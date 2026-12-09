@@ -47,7 +47,7 @@ SCORE_CACHE = OUTPUT_DIR / ".score_cache"
 _SCORE_PRESET = "d500"
 _WORKERS = 6
 
-# (key, label, colour, linestyle, width) -- Okabe-Ito; styles vary so hue is not the only cue.
+# (key, label, color, linestyle, width) -- Okabe-Ito; styles vary so hue is not the only cue.
 METHODS = (
     ("parametric", "Parametric model", "#0072B2", "-", 1.4),
     ("score", "Score model", "#009E73", "-.", 1.4),
@@ -65,7 +65,7 @@ def _score_solve(curve_id: str) -> str:
     model = load_score_model(hyperparams.model_path)
     curve = load_curve(curve_id)
     mesh = load_on_solver_mesh(curve_id, model[3])
-    truth = np.interp(mesh.z_centres_cm, curve.z_cm, curve.sele)  # diagnostics only
+    truth = np.interp(mesh.z_centers_cm, curve.z_cm, curve.sele)  # diagnostics only
     sele = solve_gradient_descent(mesh.G, curve.ele, hyperparams, S_gt=truth, preloaded_model=model)
     np.save(SCORE_CACHE / f"{curve_id}.npy", sele)
     return curve_id
@@ -133,7 +133,7 @@ def reconstruct_all(curves: list[GroundTruthCurve]) -> dict[str, tuple]:
 
     results = {}
     for curve in curves:
-        z_cm = load_on_solver_mesh(curve.curve_id).z_centres_cm
+        z_cm = load_on_solver_mesh(curve.curve_id).z_centers_cm
         ensemble = sample_sele(parametric, curve.ele, curve.doping)
         selection = unc.select(ensemble, curve.ele)
         results[curve.curve_id] = (z_cm, np.interp(z_cm, curve.z_cm, curve.sele), {
@@ -180,8 +180,8 @@ def plot_sele(curves, results):
         z_cm, truth, reconstructions = results[curve.curve_id]
         z_um = z_cm * 1e4
         ax.plot(z_um, truth * 100, color="#000000", linewidth=2.2, label="ground truth")
-        for key, label, colour, style, width in METHODS:
-            ax.plot(z_um, reconstructions[key] * 100, color=colour, linestyle=style,
+        for key, label, color, style, width in METHODS:
+            ax.plot(z_um, reconstructions[key] * 100, color=color, linestyle=style,
                     linewidth=width, label=label)
         # Clipped to the truth's range so a method that runs off does not flatten the rest.
         peak = truth.max() * 100
@@ -202,9 +202,9 @@ def plot_ele(curves, results):
         z_cm, _, reconstructions = results[curve.curve_id]
         ax.plot(wavelengths, curve.ele * 100, color="#000000", linestyle="none", marker="o",
                 markersize=3.5, label="measured ELE")
-        for key, label, colour, style, width in METHODS:
+        for key, label, color, style, width in METHODS:
             ax.plot(wavelengths, refit(G, z_ref, z_cm, reconstructions[key]) * 100,
-                    color=colour, linestyle=style, linewidth=width, label=label)
+                    color=color, linestyle=style, linewidth=width, label=label)
         ax.set_title(curve.label, fontsize=10)
         ax.grid(alpha=0.25)
     _finish(figure, axes, "wavelength [nm]", "ELE [%]",

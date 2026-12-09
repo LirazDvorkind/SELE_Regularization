@@ -80,7 +80,7 @@ def load_dataset(config: TrainingConfig):
     doping = payload["params"][:, doping_index]
     targets = np.delete(payload["params_normalized"], doping_index, axis=1)
 
-    # Standardisation statistics come from the training split alone, so the validation
+    # Standardization statistics come from the training split alone, so the validation
     # numbers stay an honest estimate of unseen data.
     stats = feat.fit_input_stats(ele[train_idx], doping[train_idx], config.input_mode)
     inputs = feat.transform(ele, doping, config.input_mode, stats)

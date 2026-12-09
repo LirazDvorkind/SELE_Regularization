@@ -9,7 +9,7 @@
 
 Test-set curves are fed their native-mesh ``ele.csv`` rather than ``ele_500.csv``. The
 latter was produced by the same 500-element operator the reconstruction uses, which would
-let the method invert its own discretisation and flatter the result.
+let the method invert its own discretization and flatter the result.
 """
 
 from __future__ import annotations

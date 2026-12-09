@@ -56,7 +56,7 @@ class NonUniformMeshConfig:
 class TotalVariationConfig:
     """For when regularization method is TOTAL_VARIATION"""
     W: float           # Device width [cm]
-    mesh_resolution: int  # Spatial elements in the discretisation; more → finer resolution, slower solve
+    mesh_resolution: int  # Spatial elements in the discretization; more → finer resolution, slower solve
 
 @dataclass
 class ModelScoreGradConfig:
@@ -78,7 +78,7 @@ class ModelScoreGradConfig:
     output_mesh_resolution: int  # Points in the final upsampled SELE output
 
     # --- Score factor / regularization strength ---
-    # Balances data fidelity vs score prior.  Adaptive weighting normalises gradient
+    # Balances data fidelity vs score prior.  Adaptive weighting normalizes gradient
     # magnitudes first, so the same value works similarly for d32 and d500.
     # Too high → ignores measurement; too low → ignores learned prior.
     REG_WEIGHT: float
@@ -95,7 +95,7 @@ class ModelScoreGradConfig:
     LR_MAX: float
     LR_MIN: float
 
-    MAX_STEPS: int  # Total optimisation budget (hard cap; early-stopping may fire sooner)
+    MAX_STEPS: int  # Total optimization budget (hard cap; early-stopping may fire sooner)
 
     # --- Diffusion time T0 ---
     # Fixed noise level at which the score network is queried.
@@ -147,7 +147,7 @@ SCORE_MODEL_PRESETS: dict[str, "ModelScoreGradConfig"] = {
     # 500-point model: residual MLP + LayerNorm + sinusoidal time embedding.
     "d500": ModelScoreGradConfig(
         model_path=str(_SCORE_MODEL_DIR / "models" / "sele_score_net_d500.pt"),
-        W=30e-4, # Larger = more bias towards score
+        W=30e-4, # Larger = more bias toward score
         output_mesh_resolution=10000,
         REG_WEIGHT=5.0,
         MOMENTUM=0.9,
@@ -171,9 +171,9 @@ class Config:
     # Which regularization mode to run — selects the solver branch in pipeline.py.
     regularization_method: RegularizationMethod
 
-    # Regularisation operator applied to S in the Tikhonov term κ²||LS||².
-    # L0 = identity (penalises amplitude), L1 = first-diff (penalises slope),
-    # L2 = second-diff (penalises curvature). L2 is the usual smoothness prior.
+    # Regularization operator applied to S in the Tikhonov term κ²||LS||².
+    # L0 = identity (penalizes amplitude), L1 = first-diff (penalizes slope),
+    # L2 = second-diff (penalizes curvature). L2 is the usual smoothness prior.
     # Only used by NON_UNIFORM_MESH and TOTAL_VARIATION modes.
     L_flag: LFlag
 
@@ -183,7 +183,7 @@ class Config:
     kappa_range: Tuple[float, float]
 
     # Number of κ samples (log-spaced). More → smoother L-curve, slower sweep.
-    # 40–100 is usually sufficient; increase if the knee is hard to localise.
+    # 40–100 is usually sufficient; increase if the knee is hard to localize.
     n_kappa: int
 
     # Confidence window half-width around κ_knee (multiplicative).

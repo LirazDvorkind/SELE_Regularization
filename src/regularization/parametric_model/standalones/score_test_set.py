@@ -7,7 +7,7 @@ depth. This compares the reported curve -- the best-fitting draw -- and the enve
 draws within ``uncertainty.TOLERANCE`` against the known SELE.
 
 Everything is reported **by depth zone**, never as one number over the whole range. The
-measurement constrains the first few micrometres and says almost nothing past them, so a
+measurement constrains the first few micrometers and says almost nothing past them, so a
 single L2 over 0-30 um is dominated by the part nobody can see: it will rank a reconstruction
 that nails the surface below one that happens to guess the deep tail, and it makes a
 reweighting that sharpens the constrained region look like a regression. Read each zone

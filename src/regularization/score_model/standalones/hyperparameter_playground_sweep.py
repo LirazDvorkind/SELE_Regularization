@@ -74,7 +74,7 @@ if __name__ == "__main__":
         sele_mses = np.array(sele_mses)
         score_mags = np.array(score_mags)
 
-        # Knee: minimum normalised Euclidean distance to origin in log-log space
+        # Knee: minimum normalized Euclidean distance to origin in log-log space
         log_x = np.log10(np.maximum(sele_mses, 1e-30))
         log_y = np.log10(np.maximum(score_mags, 1e-30))
         log_x_n = (log_x - log_x.min()) / (log_x.max() - log_x.min() + 1e-30)
@@ -108,12 +108,12 @@ if __name__ == "__main__":
 
         W = 30e-4  # cm
         x_res = G.shape[1]
-        z_centres = np.linspace(0, W, x_res) * 1e4  # µm
+        z_centers = np.linspace(0, W, x_res) * 1e4  # µm
 
         fig2, (ax2, ax2_zoom) = plt.subplots(1, 2, figsize=(12, 5))
         for a in (ax2, ax2_zoom):
-            a.plot(z_centres, S_knee, label=f'SELE reconstructed  (REG_WEIGHT={reg_weight_knee:.2f})')
-            a.plot(z_centres, S_gt, 'k--', label='SELE ground truth')
+            a.plot(z_centers, S_knee, label=f'SELE reconstructed  (REG_WEIGHT={reg_weight_knee:.2f})')
+            a.plot(z_centers, S_gt, 'k--', label='SELE ground truth')
             a.set_xlabel('z [µm]')
             a.set_ylabel('SELE')
         ax2.set_title('SELE vs Ground Truth (Knee Solution)')

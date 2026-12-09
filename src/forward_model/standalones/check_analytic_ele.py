@@ -38,8 +38,8 @@ def main() -> int:
 
     print("Agreement with the explicit mesh computation")
     for n_elements in _TRUSTED_MESHES:
-        centres, operator = mesh_and_operator(n_elements)
-        explicit = sele_to_ele(simulate_sele(params, centres), operator)
+        centers, operator = mesh_and_operator(n_elements)
+        explicit = sele_to_ele(simulate_sele(params, centers), operator)
         analytic = simulate_ele(params, n_elements=n_elements)
 
         error = float(np.max(np.abs(analytic - explicit) / np.abs(explicit)))

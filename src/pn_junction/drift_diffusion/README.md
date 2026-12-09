@@ -24,7 +24,7 @@ SELE and collected-current profiles.
 ## Model
 
 - Device (`device.py`): abrupt junction, n side on `0 <= x < xj`, p side out to `L`; light
-  enters at x = 0. Full ionisation, Boltzmann statistics. Both ends are **ideal ohmic
+  enters at x = 0. Full ionization, Boltzmann statistics. Both ends are **ideal ohmic
   contacts**: neutral, in equilibrium with their own Fermi level, infinite recombination
   velocity.
 - Material (`material.py`): standard room-temperature GaAs, doping-dependent mobilities.
@@ -75,4 +75,4 @@ after any change to the solver.
 
 With ideal ohmic contacts at the illuminated surface, holes generated in the emitter are
 lost to the front contact, so short-wavelength collection is poor by construction. That is a
-property of the boundary condition, not a numerical artefact.
+property of the boundary condition, not a numerical artifact.

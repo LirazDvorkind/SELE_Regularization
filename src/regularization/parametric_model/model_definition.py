@@ -22,7 +22,7 @@ from typing import Tuple
 import torch
 import torch.nn as nn
 
-# Log-amplitude scalar, the amplitude-normalised log shape, then log10 doping.
+# Log-amplitude scalar, the amplitude-normalized log shape, then log10 doping.
 DEFAULT_INPUT_DIM = 30
 # The simulator parameter given to the network; it predicts all the others.
 CONDITIONING_PARAMETER = "p0"
@@ -49,7 +49,7 @@ class ResidualBlock(nn.Module):
 
 
 class ParametricPosteriorNetwork(nn.Module):
-    """ELE and doping -> ``(mu, scale_tril)`` of a Gaussian over normalised D, S, tau."""
+    """ELE and doping -> ``(mu, scale_tril)`` of a Gaussian over normalized D, S, tau."""
 
     def __init__(
             self,

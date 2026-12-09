@@ -9,7 +9,7 @@ sampled parameters have to become SELE curves inside the Python pipeline.
 
 ## The four parameters
 
-`parameters.py` is the single definition of what varies, transcribed from the randomisation
+`parameters.py` is the single definition of what varies, transcribed from the randomization
 block of `create_training_set.m`. Everything else in the simulator — bandgap narrowing, the
 intrinsic concentration, the Auger and radiative lifetimes, the free-carrier part of the
 extinction coefficient — is derived from the doping rather than sampled independently.
@@ -17,7 +17,7 @@ Free-carrier absorption is scaled linearly in doping from the ellipsometry sampl
 term, which the paper's SI fitted at 1e19 cm^-3. Training data and test sets must come from
 the same version of that blend.
 
-Normalised space is `[-1, 1]` per parameter, taking a logarithm first -- every parameter is
+Normalized space is `[-1, 1]` per parameter, taking a logarithm first -- every parameter is
 now sampled log-uniformly. The bounds are exact rather than estimated, so the transform
 carries no dataset statistics with it.
 
@@ -37,7 +37,7 @@ quadrature to converge. Generating 100000 curves that way took around 27 minutes
 
 `analytic_ele.py` avoids it. SELE is a sum of exponentials in depth and G's entries are
 exponentials in depth, so the sum over mesh elements is a geometric series with a closed
-form. Every exponential factorises across the two indices, so nothing transcendental is ever
+form. Every exponential factorizes across the two indices, so nothing transcendental is ever
 evaluated on the combined tensor. The same 100000 curves take about 8 seconds, and because
 the cost no longer depends on the mesh, the default is a million elements — within 1e-7 of
 the continuum limit, where the 500-element solver mesh is off by about 50%.
@@ -86,7 +86,7 @@ physics port that is only nearly right produces curves that look entirely plausi
 ## Probes
 
 `standalones/probe_*.py` are diagnostics rather than checks: they take no position on whether
-the code is right, they characterise what the forward model and its parameter box can and
+the code is right, they characterize what the forward model and its parameter box can and
 cannot do. Each answers one question and prints its own evidence.
 
 | script | question |

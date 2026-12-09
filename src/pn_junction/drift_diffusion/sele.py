@@ -44,7 +44,7 @@ def escape_probability(x_cm: ArrayLike, thermal_voltage: float) -> NDArray[np.fl
 
 def photoluminescence(state: DeviceState) -> float:
     """Photons leaving the front, cm^-2 s^-1."""
-    disc = solver.discretise(state.device, state.x_cm)
+    disc = solver.discretize(state.device, state.x_cm)
     esc = escape_probability(state.x_cm, state.device.material.thermal_voltage)
     return float(np.sum(disc.volume * esc * state.r_rad))
 
@@ -63,7 +63,7 @@ def _equation_rows(state: DeviceState):
 def _response_per_pair(state: DeviceState, d_output_dz: NDArray[np.float64]) -> NDArray[np.float64]:
     """d(output) / d(pairs generated in node i's cell), for every node, by one adjoint solve."""
     device = state.device
-    disc = solver.discretise(device, state.x_cm)
+    disc = solver.discretize(device, state.x_cm)
     _, J = solver.residual_and_jacobian(disc, device, solver._unknowns(state),
                                         state.generation, state.applied_voltage)
     # Continuity rows scale with carrier densities spanning ~25 decades; equilibrate first.
@@ -81,7 +81,7 @@ def _response_per_pair(state: DeviceState, d_output_dz: NDArray[np.float64]) -> 
 def compute_sele(state: DeviceState) -> NDArray[np.float64]:
     """SELE at every mesh node of ``state``, as a fraction (not %)."""
     m = state.device.material
-    disc = solver.discretise(state.device, state.x_cm)
+    disc = solver.discretize(state.device, state.x_cm)
     vt = m.thermal_voltage
     a, b = state.phi_n / vt, state.phi_p / vt
     d_rrad_db = m.b_rad * m.ni ** 2 * np.exp(b - a)
@@ -94,7 +94,7 @@ def compute_sele(state: DeviceState) -> NDArray[np.float64]:
 def compute_sce(state: DeviceState) -> NDArray[np.float64]:
     """SCE at every mesh node of ``state``: collected pairs per generated pair."""
     device = state.device
-    disc = solver.discretise(device, state.x_cm)
+    disc = solver.discretize(device, state.x_cm)
     z = solver._unknowns(state)
     N = state.x_cm.size
     f = solver._evaluate(disc, device, z[:N], z[N:2 * N], z[2 * N:])

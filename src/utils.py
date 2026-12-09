@@ -50,7 +50,7 @@ def expand_sele(
         z_orig = z_orig[sort_idx]
         S = S[sort_idx]
 
-    # New depth grid: front-weighted towards z=0
+    # New depth grid: front-weighted toward z=0
     # t is uniform; z_new = t ** front_weight compresses spacing near 0
     t = np.linspace(0.0, 1.0, points_amount)
     if front_weight <= 0:

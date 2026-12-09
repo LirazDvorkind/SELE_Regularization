@@ -41,7 +41,7 @@ def equilibrium():
 
 def jacobian():
     state = solver.solve(DEVICE, 0.7, LIGHT)
-    disc = solver.discretise(DEVICE, state.x_cm)
+    disc = solver.discretize(DEVICE, state.x_cm)
     z = solver._unknowns(state)
     rng = np.random.default_rng(0)
     z = z + 0.1 * rng.standard_normal(z.size)
@@ -75,7 +75,7 @@ def dark_ideality():
 
 def collection():
     lit = solver.solve(DEVICE, 0.0, LIGHT)
-    disc = solver.discretise(DEVICE, lit.x_cm)
+    disc = solver.discretize(DEVICE, lit.x_cm)
     generated = Q * np.sum(disc.volume[1:-1] * lit.generation[1:-1])
     check("|Jsc| <= q * integral(G)", f"{-lit.current_density * 1e3:.3f} <= {generated * 1e3:.3f} mA/cm^2",
           0 < -lit.current_density <= generated)
@@ -112,7 +112,7 @@ def _surface_losses(state):
 def surfaces():
     passivated = replace(DEVICE, front_srv_cm_s=1e4, back_srv_cm_s=1e2)
     state = solver.solve(passivated, 0.7, LIGHT)
-    disc = solver.discretise(passivated, state.x_cm)
+    disc = solver.discretize(passivated, state.x_cm)
     rng = np.random.default_rng(1)
     z = solver._unknowns(state) + 0.1 * rng.standard_normal(3 * state.x_cm.size)
     v = rng.standard_normal(z.size)
@@ -144,7 +144,7 @@ def sele_response():
     """The adjoint SELE/SCE must equal perturbing the generation at one depth and re-solving."""
     device = replace(DEVICE, front_srv_cm_s=1e4, back_srv_cm_s=1e2)
     state = solver.solve(device, 0.0, LIGHT)
-    disc = solver.discretise(device, state.x_cm)
+    disc = solver.discretize(device, state.x_cm)
     s_adj, c_adj = sele.compute_sele(state), sele.compute_sce(state)
     x = state.x_cm
     for depth in (0.0, 0.2e-4, device.junction_cm + 0.05e-4, 1.5e-4):

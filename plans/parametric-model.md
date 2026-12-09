@@ -1,7 +1,7 @@
 # Parametric SELE reconstruction
 
 Recovers a SELE depth profile, with uncertainty, from an ELE measurement — by inferring the
-five parameters of the physical simulator rather than regularising a 500-point curve.
+five parameters of the physical simulator rather than regularizing a 500-point curve.
 
 This is what the
 method is, what it delivers, and what it cannot claim.
@@ -86,7 +86,7 @@ not used to set it. `standalones/score_test_set.py` prints the per-zone errors a
 only, and inference never reads them. Figures:
 `python -m src.regularization.parametric_model.standalones.plot_test_set_results`.
 `Data/test_set_forward_model/` holds 24 curves made by the simulator itself: SRV and lifetime
-sweeps through the centre of the box, and 12 draws from a held-out seed. Fed only their
+sweeps through the center of the box, and 12 draws from a held-out seed. Fed only their
 closed-form ELE, at 4000 draws:
 
 | | |
@@ -131,7 +131,7 @@ All run on a real measurement; `run_inference` prints all of them.
 |---|---|---|
 | input in distribution | network extrapolating; nothing it says is meaningful | must pass first |
 | best-draw ELE misfit | posterior contains nothing that explains the data | < 0.25% |
-| fraction of draws fitting < 1% | posterior centred wrong, only grazing the answer | 3–6% normal |
+| fraction of draws fitting < 1% | posterior centered wrong, only grazing the answer | 3–6% normal |
 
 The input check (`in_distribution.py`) runs two tests, because they fail differently.
 **Per-channel range** catches gross extrapolation — an input channel beyond anything in
@@ -153,7 +153,7 @@ training data", not "far from the mean in some units". All 17 test curves and th
 - **The envelope is not an error bar on the truth.** Every draw in it fits the measurement, so
   a truth outside it means an error all of them share — a bias of the simulator or of the
   measurement — not ambiguity the data leaves open.
-- **Depth beyond a few micrometres is not measured.** Light is absorbed in the first few µm.
+- **Depth beyond a few micrometers is not measured.** Light is absorbed in the first few µm.
 - **A good ELE fit alone does not prove the profile.** What licenses that step is the
   test-set validation, not the residual.
 

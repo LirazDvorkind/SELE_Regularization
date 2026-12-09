@@ -34,14 +34,14 @@ Seeding from network draws instead was considered and not adopted:
 ## Designs
 
 1. **One parameter at a time.** Each of p0, D, S, tau swept over its range (7 log-spaced
-   levels), the others at the box centre. 28 truths. One curve per parameter: ambiguity per
+   levels), the others at the box center. 28 truths. One curve per parameter: ambiguity per
    depth zone against that parameter.
 2. **Physical combinations.** The same results plotted against Ln = sqrt(D tau_eff) and the
    surface recombination number S·Ln/D, the combinations the analytic SELE depends on. If the
    ambiguity collapses onto these two, that is the headline result. This is a hypothesis.
 
 Pair grids and a whole-box sensitivity analysis are deferred; add them if design 1 shows
-behaviour the sweeps through the centre cannot explain.
+behavior the sweeps through the center cannot explain.
 
 ## Cost
 

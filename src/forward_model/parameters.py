@@ -1,6 +1,6 @@
 """The four free parameters of the SELE forward model.
 
-Transcribed from the randomisation block of ``MATLAB SELE Simulation/create_training_set.m``,
+Transcribed from the randomization block of ``MATLAB SELE Simulation/create_training_set.m``,
 with one deliberate departure: ``D`` reaches down to 5 rather than 50 cm^2/s, and is sampled
 log-uniformly over that wider span. See the note below.
 
@@ -34,9 +34,9 @@ PARAMETER_IS_LOG: Tuple[bool, ...] = (True, True, True, True)
 
 @dataclass(frozen=True)
 class ParameterSpec:
-    """Bounds and sampling law for the parameter vector, and the map to normalised space.
+    """Bounds and sampling law for the parameter vector, and the map to normalized space.
 
-    Normalised space is ``[-1, 1]`` per parameter, taking ``log10`` first where the MATLAB
+    Normalized space is ``[-1, 1]`` per parameter, taking ``log10`` first where the MATLAB
     code samples log-uniformly. Because the bounds are exact rather than estimated from data,
     the same transform applies to any dataset without carrying statistics around.
     """
@@ -86,7 +86,7 @@ class ParameterSpec:
         return np.where(log, np.power(10.0, transformed), transformed)
 
     def as_dict(self) -> dict:
-        """Serialisable form, stored in checkpoints so inference never re-derives bounds."""
+        """Serializable form, stored in checkpoints so inference never re-derives bounds."""
         return {
             "names": list(self.names),
             "units": list(self.units),

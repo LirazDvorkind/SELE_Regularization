@@ -41,9 +41,9 @@ def generate(n_curves: int, seed: int) -> dict:
     print(f"  ELE: {n_curves} curves in {time.time() - started:.1f}s")
 
     n_sample = min(_SELE_SAMPLE_CURVES, n_curves)
-    solver_centres, _ = mesh_and_operator(_SOLVER_RESOLUTION)
+    solver_centers, _ = mesh_and_operator(_SOLVER_RESOLUTION)
     started = time.time()
-    sele_sample = simulate_sele(params[:n_sample], solver_centres).astype(np.float32)
+    sele_sample = simulate_sele(params[:n_sample], solver_centers).astype(np.float32)
     print(f"  SELE sample: {n_sample} curves in {time.time() - started:.1f}s")
 
     # calc_Sp2's 1/(1 - (alpha*Ln)^2) blows up where the absorption length meets the
@@ -60,7 +60,7 @@ def generate(n_curves: int, seed: int) -> dict:
         "wavelength_nm": measurement_wavelengths(),
         "sele_sample": sele_sample,
         "sele_sample_params": params[:n_sample],
-        "sele_sample_z_cm": solver_centres,
+        "sele_sample_z_cm": solver_centers,
     }
 
 

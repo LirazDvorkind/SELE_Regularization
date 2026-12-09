@@ -28,6 +28,10 @@ this file only, and folder-specific detail lives only in that folder's README, s
 names folders but does not restate them. Plans in `plans/` are working notes: docs never
 point to them.
 
+### Spelling
+
+Use American English spelling everywhere: code, identifiers, comments, docs and replies.
+
 ### Writing files from the shell
 
 Don't write multi-line file content through a Bash heredoc (`cat > file <<'EOF'`). On this
@@ -39,7 +43,7 @@ from a temporary file, Write it first, then run it.
 ### Long-running scripts
 
 Any script run from the shell, foreground or background, should use the CPU fully: run
-independent work in parallel across cores, and vectorise rather than loop where possible.
+independent work in parallel across cores, and vectorize rather than loop where possible.
 Wrap its main loops in `tqdm` so progress and remaining time are visible.
 
 "Fully" means half the machine, not all of it: cap worker pools at `os.cpu_count() // 2` so
@@ -169,7 +173,7 @@ Every other runnable script is listed in the README of the folder it lives in.
 ### Regularization modes (set via `CONFIG.regularization_method`)
 
 `src/regularization/parametric_model/` is a fourth approach that does not go through this
-enum or the pipeline: it infers the simulator's parameters rather than regularising a curve,
+enum or the pipeline: it infers the simulator's parameters rather than regularizing a curve,
 and is driven by its own standalones. The three below are the curve-space methods.
 
 | Mode               | Solver                                | Key file                  |

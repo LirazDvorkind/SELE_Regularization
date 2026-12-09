@@ -73,14 +73,14 @@ def run_regularization():
 
         G, z = calc_mesh_and_G(regularization_method, G_values)
 
-        # 2. Unit normalisation (A and B must have same units)
+        # 2. Unit normalization (A and B must have same units)
         G = G * photon_flux * e_charge
         B = eta_ext * photon_flux * e_charge
 
         if G.shape[0] != eta_ext.size:
             raise ValueError(f"Row mismatch between G and η_ext: G[0] is {G.shape[0]} but n_ext is {eta_ext.size}")
 
-        # 3. Regularisation operator
+        # 3. Regularization operator
         L = build_L(L_flag, len(z) - 1)
 
         # 4. Tichonov κ‑sweep
@@ -103,15 +103,15 @@ def run_regularization():
         eta_fit = G @ S_knee / (photon_flux * e_charge)
 
         # 8. Persist results
-        z_centres = 0.5 * (z[:-1] + z[1:])  # length M-1
-        save_csv("results/pipeline/raw/S_mean.csv", np.column_stack([z_centres, S_mean]), header="z_cm,S_mean")
-        save_csv("results/pipeline/raw/S_std.csv", np.column_stack([z_centres, S_std]), header="z_cm,S_std")
+        z_centers = 0.5 * (z[:-1] + z[1:])  # length M-1
+        save_csv("results/pipeline/raw/S_mean.csv", np.column_stack([z_centers, S_mean]), header="z_cm,S_mean")
+        save_csv("results/pipeline/raw/S_std.csv", np.column_stack([z_centers, S_std]), header="z_cm,S_std")
         save_csv("results/pipeline/raw/eta_fit.csv", eta_fit, header="eta_fit")
         generate_run_report("results/pipeline/run_report.txt", kappa_knee)
 
         # 9. Plotting
         plot_lcurve(seminorms, residuals, kappa_vals, knee_idx, mask, save=is_save_plots)
-        plot_sele(z_centres, S_mean, S_std, sele_gt, z_gt, gt_label=gt_label, save=is_save_plots)
+        plot_sele(z_centers, S_mean, S_std, sele_gt, z_gt, gt_label=gt_label, save=is_save_plots)
         plot_eta(G_values.wavelengths, eta_ext, eta_fit, save=is_save_plots)
         plt.show(block=True)
 
@@ -126,7 +126,7 @@ def run_regularization():
 
         G, z = calc_mesh_and_G(regularization_method, G_values)
 
-        # 2. Unit normalisation
+        # 2. Unit normalization
         G *= photon_flux * e_charge
         B = eta_ext * photon_flux * e_charge
         if G.shape[0] != eta_ext.size:
@@ -149,16 +149,16 @@ def run_regularization():
         eta_fit = G @ S_knee / (photon_flux * e_charge)
 
         # 7. Save & report
-        z_centres = 0.5 * (z[:-1] + z[1:])
-        save_csv("results/pipeline/raw/S_mean.csv", np.column_stack([z_centres, S_mean]), header="z_cm,S_mean")
-        save_csv("results/pipeline/raw/S_std.csv", np.column_stack([z_centres, S_std]), header="z_cm,S_std")
+        z_centers = 0.5 * (z[:-1] + z[1:])
+        save_csv("results/pipeline/raw/S_mean.csv", np.column_stack([z_centers, S_mean]), header="z_cm,S_mean")
+        save_csv("results/pipeline/raw/S_std.csv", np.column_stack([z_centers, S_std]), header="z_cm,S_std")
         save_csv("results/pipeline/raw/eta_fit.csv", eta_fit, header="eta_fit")
         generate_run_report("results/pipeline/run_report.txt", kappa_knee=kappa_knee)
 
         # 8. Plots
         plot_lcurve(tv_norms, residuals, kappa_vals, knee_idx, mask,
                     seminorm_label=r"TV norm $||L_1 S||_1$", save=is_save_plots)
-        plot_sele(z_centres, S_mean, S_std, sele_gt, z_gt, gt_label=gt_label, save=is_save_plots)
+        plot_sele(z_centers, S_mean, S_std, sele_gt, z_gt, gt_label=gt_label, save=is_save_plots)
         plot_eta(G_values.wavelengths, eta_ext, eta_fit, save=is_save_plots)
         plt.show(block=True)
 
@@ -185,7 +185,7 @@ def run_regularization():
         if G.shape[0] != eta_ext.size:
             raise ValueError("Row mismatch between G and η_ext")
 
-        # 3. Regularisation via Gradient Descent with Score Model
+        # 3. Regularization via Gradient Descent with Score Model
         # Set to True to overwrite S to become the ground truth sampled at 'longer_points_amount' points
         override_with_ground_truth = False
         if override_with_ground_truth:
@@ -193,12 +193,12 @@ def run_regularization():
                                               CONFIG.model_score_grad_config.W,
                                               CONFIG.model_score_grad_config.output_mesh_resolution,
                                               k_bulk=G_values.k_bulk)
-            z_centres = 0.5 * (z[:-1] + z[1:])
-            temp_mask = np.searchsorted(z_gt, z_centres, side='right')
+            z_centers = 0.5 * (z[:-1] + z[1:])
+            temp_mask = np.searchsorted(z_gt, z_centers, side='right')
             S_rec = sele_gt[temp_mask]
             # Upsample to output_mesh_resolution points, strongly weighted near the surface
-            z_centres, S_rec = expand_sele(S_rec, points_amount=CONFIG.model_score_grad_config.output_mesh_resolution,
-                                           front_weight=1.0, z_original=z_centres)
+            z_centers, S_rec = expand_sele(S_rec, points_amount=CONFIG.model_score_grad_config.output_mesh_resolution,
+                                           front_weight=1.0, z_original=z_centers)
             S_mean = S_rec
             S_std = np.zeros_like(S_rec)  # No statistical mean in this method yet
 
@@ -207,8 +207,8 @@ def run_regularization():
                 unit_factor if CONFIG.regularization_method != regularization_method.MODEL_SCORE_GRAD else 1)
 
             # 5. Save & report
-            save_csv("results/pipeline/raw/S_mean.csv", np.column_stack([z_centres, S_mean]), header="z_cm,S_mean")
-            save_csv("results/pipeline/raw/S_std.csv", np.column_stack([z_centres, S_std]), header="z_cm,S_std")
+            save_csv("results/pipeline/raw/S_mean.csv", np.column_stack([z_centers, S_mean]), header="z_cm,S_mean")
+            save_csv("results/pipeline/raw/S_std.csv", np.column_stack([z_centers, S_std]), header="z_cm,S_std")
             save_csv("results/pipeline/raw/eta_fit.csv", eta_fit, header="eta_fit")
         else:
             # Optional TV warm-start: solve TV on the same G/B and feed the result
@@ -226,12 +226,12 @@ def run_regularization():
                     S_init = S_list_ws[knee_idx_ws]
                     print(f"[TV warm-start] κ_knee={kappa_knee_ws:.3e}, using S_knee as score-grad init")
 
-            # Sample the ground-truth SELE onto the solver's physical mesh centres so the
+            # Sample the ground-truth SELE onto the solver's physical mesh centers so the
             # in-solver MSE/diagnostics compare like-for-like. The GT lives on z_gt (a ~294 µm
             # axis) while the solver mesh spans W (~30 µm); index-based resampling would compress
             # the GT ~10× onto the wrong depths and corrupt every GT-based metric.
-            z_centres = 0.5 * (z[:-1] + z[1:])
-            sele_gt_on_mesh = np.interp(z_centres, z_gt, sele_gt)
+            z_centers = 0.5 * (z[:-1] + z[1:])
+            sele_gt_on_mesh = np.interp(z_centers, z_gt, sele_gt)
 
             S_rec = score_model_grad.solve_gradient_descent(
                 G,
@@ -245,8 +245,8 @@ def run_regularization():
                                               CONFIG.model_score_grad_config.output_mesh_resolution,
                                               k_bulk=G_values.k_bulk)
             # Upsample to output_mesh_resolution points, strongly weighted near the surface
-            z_centres, S_rec = expand_sele(S_rec, points_amount=CONFIG.model_score_grad_config.output_mesh_resolution,
-                                           front_weight=1.0, z_original=z_centres)
+            z_centers, S_rec = expand_sele(S_rec, points_amount=CONFIG.model_score_grad_config.output_mesh_resolution,
+                                           front_weight=1.0, z_original=z_centers)
             S_mean = S_rec
             S_std = np.zeros_like(S_rec)  # No statistical mean in this method yet
 
@@ -255,13 +255,13 @@ def run_regularization():
                 unit_factor if CONFIG.regularization_method != regularization_method.MODEL_SCORE_GRAD else 1)
 
             # 5. Save & report
-            save_csv("results/pipeline/raw/S_mean.csv", np.column_stack([z_centres, S_mean]), header="z_cm,S_mean")
-            save_csv("results/pipeline/raw/S_std.csv", np.column_stack([z_centres, S_std]), header="z_cm,S_std")
+            save_csv("results/pipeline/raw/S_mean.csv", np.column_stack([z_centers, S_mean]), header="z_cm,S_mean")
+            save_csv("results/pipeline/raw/S_std.csv", np.column_stack([z_centers, S_std]), header="z_cm,S_std")
             save_csv("results/pipeline/raw/eta_fit.csv", eta_fit, header="eta_fit")
 
         generate_run_report("results/pipeline/run_report.txt")
 
         # 6. Plots
-        plot_sele(z_centres, S_mean, S_std, sele_gt, z_gt, gt_label=gt_label, save=is_save_plots)
+        plot_sele(z_centers, S_mean, S_std, sele_gt, z_gt, gt_label=gt_label, save=is_save_plots)
         plot_eta(G_values.wavelengths, eta_ext, eta_fit, save=is_save_plots)
         plt.show(block=True)

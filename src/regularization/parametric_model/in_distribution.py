@@ -77,12 +77,12 @@ def _envelope(dataset_path: str, input_mode: str, stats_key: bytes) -> TrainingE
     features = feat.transform_ele(payload["ele"], input_mode, stats)
 
     mean = features.mean(axis=0)
-    centred = features - mean
-    _, singular, right = np.linalg.svd(centred, full_matrices=False)
+    centered = features - mean
+    _, singular, right = np.linalg.svd(centered, full_matrices=False)
     share = np.cumsum(singular ** 2 / (singular ** 2).sum())
     basis = right[:int(np.searchsorted(share, _VARIANCE_KEPT) + 1)]
 
-    residuals = np.linalg.norm(centred - (centred @ basis.T) @ basis, axis=1)
+    residuals = np.linalg.norm(centered - (centered @ basis.T) @ basis, axis=1)
     return TrainingEnvelope(
         mean=mean,
         basis=basis,
@@ -119,9 +119,9 @@ def check(
     excess = np.maximum(envelope.channel_low - x, x - envelope.channel_high)
     outside = int((excess > 0).sum())
 
-    centred = x - envelope.mean
+    centered = x - envelope.mean
     residual = float(np.linalg.norm(
-        centred - (centred @ envelope.basis.T) @ envelope.basis))
+        centered - (centered @ envelope.basis.T) @ envelope.basis))
     percentile = float(np.searchsorted(envelope.residuals, residual)
                        / envelope.residuals.size * 100.0)
 

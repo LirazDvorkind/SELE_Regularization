@@ -8,7 +8,7 @@ model mismatch. Every curve here comes out of ``src.forward_model`` itself, so a
 inverse method would reproduce it exactly: what is left is the method's own error.
 
 Two groups:
-  * ``fm_srv_*`` / ``fm_tau_*`` -- one-at-a-time sweeps through the centre of the parameter
+  * ``fm_srv_*`` / ``fm_tau_*`` -- one-at-a-time sweeps through the center of the parameter
     box, at the paper's SRV values and at its lifetimes that fall inside the box, so the
     results read side by side with the paper-figure sweeps.
   * ``fm_rand_*`` -- draws over the whole box from a seed the training set never used. Each
@@ -16,7 +16,7 @@ Two groups:
     between training points, so "held out" is a measured statement rather than a hope.
 
 The measurement is the closed-form ELE, the same route that made the training set, so the
-observation carries no discretisation error. Truth SELE is stored on the solver mesh the
+observation carries no discretization error. Truth SELE is stored on the solver mesh the
 reconstruction reports on. The true parameters are stored too, for scoring parameter
 recovery after the fact; nothing that runs inference may read them.
 """
@@ -50,7 +50,7 @@ _SRV_VALUES_CM_S = (1e3, 1e4, 1e5, 5e5, 1e6, 1e7)
 _TAU_VALUES_NS = (8.0, 15.0, 20.0, 40.0, 60.0, 150.0)
 
 
-def _box_centre() -> NDArray[np.float64]:
+def _box_center() -> NDArray[np.float64]:
     return PARAMETER_SPEC.from_normalized(np.zeros(PARAMETER_SPEC.size))
 
 
@@ -60,15 +60,15 @@ def _tag(value: float, scientific: bool = False) -> str:
 
 
 def sweep_parameters() -> Tuple[List[str], NDArray[np.float64]]:
-    centre = _box_centre()
+    center = _box_center()
     ids, rows = [], []
     for srv in _SRV_VALUES_CM_S:
-        row = centre.copy()
+        row = center.copy()
         row[PARAMETER_NAMES.index("S")] = srv
         ids.append(f"fm_srv_{_tag(srv, scientific=True)}")
         rows.append(row)
     for tau_ns in _TAU_VALUES_NS:
-        row = centre.copy()
+        row = center.copy()
         row[PARAMETER_NAMES.index("tau")] = tau_ns * 1e-9
         ids.append(f"fm_tau_{_tag(tau_ns)}ns")
         rows.append(row)
@@ -89,8 +89,8 @@ def random_parameters() -> Tuple[List[str], NDArray[np.float64]]:
 
 
 def nearest_training_distance(params: NDArray[np.float64]) -> Tuple[NDArray[np.float64], float]:
-    """Distance in normalised space to the nearest training point, and the training set's own
-    median nearest-neighbour spacing for scale."""
+    """Distance in normalized space to the nearest training point, and the training set's own
+    median nearest-neighbor spacing for scale."""
     training = np.load(_TRAINING_SET)["params_normalized"]
     query = PARAMETER_SPEC.to_normalized(params)
     distances = np.array([np.sqrt(((training - q) ** 2).sum(axis=1)).min() for q in query])
@@ -137,7 +137,7 @@ def build() -> None:
     (_OUT_DIR / "index.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(f"wrote {len(ids)} curves to {_OUT_DIR}")
-    print(f"training set's median nearest-neighbour spacing: {spacing:.3f} (normalised units)")
+    print(f"training set's median nearest-neighbor spacing: {spacing:.3f} (normalized units)")
     for curve_id, d in zip(ids, distances):
         print(f"  {curve_id:<16} nearest training point at {d:.3f}")
 

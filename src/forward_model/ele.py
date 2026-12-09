@@ -26,28 +26,28 @@ from src.test_set.build_test_set import (
 )
 
 
-def element_centres(z_edges_cm: NDArray[np.float64]) -> NDArray[np.float64]:
+def element_centers(z_edges_cm: NDArray[np.float64]) -> NDArray[np.float64]:
     return 0.5 * (z_edges_cm[:-1] + z_edges_cm[1:])
 
 
 @lru_cache(maxsize=8)
 def mesh_and_operator(n_elements: int) -> Tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """``(element centres, G)`` for a linear mesh of ``n_elements`` spanning the wafer depth W."""
+    """``(element centers, G)`` for a linear mesh of ``n_elements`` spanning the wafer depth W."""
     edges = solver_mesh_edges(n_elements)
-    return element_centres(edges), photogeneration_matrix_on_edges(edges)
+    return element_centers(edges), photogeneration_matrix_on_edges(edges)
 
 
 def sele_to_ele(sele: NDArray[np.float64], operator: NDArray[np.float64]) -> NDArray[np.float64]:
     """``ELE = G @ SELE``, batched over the leading axis of ``sele``.
 
-    No reflectance factor: ``phi_abs = phi_0 * A`` already normalises by the absorbed
+    No reflectance factor: ``phi_abs = phi_0 * A`` already normalizes by the absorbed
     fraction, so applying it to G again would double-count.
     """
     return np.asarray(sele, dtype=np.float64) @ np.asarray(operator, dtype=np.float64).T
 
 
 __all__ = [
-    "element_centres",
+    "element_centers",
     "mesh_and_operator",
     "measurement_wavelengths",
     "sele_to_ele",

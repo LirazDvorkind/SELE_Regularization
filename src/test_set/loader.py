@@ -65,7 +65,7 @@ class SolverMeshCurve:
     ele: NDArray[np.float64]
 
     @property
-    def z_centres_cm(self) -> NDArray[np.float64]:
+    def z_centers_cm(self) -> NDArray[np.float64]:
         return 0.5 * (self.z_edges_cm[:-1] + self.z_edges_cm[1:])
 
 
@@ -168,15 +168,15 @@ def load_on_solver_mesh(curve_id: str, resolution: int = 500) -> SolverMeshCurve
 
 
 def resample_to_mesh(curve: GroundTruthCurve, z_edges: NDArray[np.float64]) -> NDArray[np.float64]:
-    """Interpolate a curve onto the element centres of a solver mesh given by its edges.
+    """Interpolate a curve onto the element centers of a solver mesh given by its edges.
 
     For the standard solver meshes prefer :func:`load_on_solver_mesh`, which returns the
-    same profile alongside the G and ELE that go with it. Note that the first element centre
+    same profile alongside the G and ELE that go with it. Note that the first element center
     sits deeper than a figure profile's surface sample, so the surface value is not
     representable on a coarse mesh.
     """
-    z_centres = 0.5 * (z_edges[:-1] + z_edges[1:])
-    return np.interp(z_centres, curve.z_cm, curve.sele)
+    z_centers = 0.5 * (z_edges[:-1] + z_edges[1:])
+    return np.interp(z_centers, curve.z_cm, curve.sele)
 
 
 _FORWARD_MODEL_SET_DIR = _DATA_DIR / "test_set_forward_model"

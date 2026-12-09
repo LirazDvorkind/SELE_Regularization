@@ -5,7 +5,7 @@ look like a badly trained network rather than a bug.
 
 Why the amplitude is split off. Across the training set the overall ELE level spans several
 decades, while within a single curve the variation across wavelength is only a factor of a
-few. Those are two very different quantities. Standardising each wavelength channel
+few. Those are two very different quantities. Standardizing each wavelength channel
 independently would rescale the near-flat channels enormously and hand the network mostly
 amplified rounding. Taking a log turns the amplitude spread into an additive offset, and
 subtracting it leaves a shape the network can read on its own terms.
@@ -43,7 +43,7 @@ def raw_features(
         doping: NDArray[np.float64],
         input_mode: str,
 ) -> NDArray[np.float64]:
-    """Pre-standardisation features, ``(n, input_dim)``: the ELE features, then log10 doping."""
+    """Pre-standardization features, ``(n, input_dim)``: the ELE features, then log10 doping."""
     ele_part = ele_features(ele, input_mode)
     log_doping = np.log10(np.asarray(doping, dtype=np.float64)).reshape(-1, 1)
     log_doping = np.broadcast_to(log_doping, (ele_part.shape[0], 1))
@@ -58,7 +58,7 @@ def fit_input_stats(
     features = raw_features(ele, doping, input_mode)
     std = features.std(axis=0)
     # A channel with no variation carries no information; leaving its std at zero would turn
-    # the standardisation into a division by zero.
+    # the standardization into a division by zero.
     std = np.where(std < 1e-12, 1.0, std)
     return {"mean": features.mean(axis=0), "std": std}
 
@@ -84,7 +84,7 @@ def transform_ele(
 
 
 def doping_noise_std(stats: Dict[str, NDArray[np.float64]], sigma_decades: float) -> float:
-    """``sigma_decades`` of doping error, in the standardised units of the doping column."""
+    """``sigma_decades`` of doping error, in the standardized units of the doping column."""
     return sigma_decades / float(np.asarray(stats["std"])[-1])
 
 

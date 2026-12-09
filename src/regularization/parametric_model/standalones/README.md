@@ -25,7 +25,7 @@ small sample of curves kept locally for sanity plots.
 
 It is fast because `src/forward_model/analytic_ele.py` does the ELE integral in closed form
 rather than on a depth mesh. That also means the measurement is computed at the
-equivalent of a million mesh elements, so the training data carries no discretisation error
+equivalent of a million mesh elements, so the training data carries no discretization error
 of its own.
 
 This replaces `MATLAB SELE Simulation/create_training_set.m` for this model. That script
@@ -102,7 +102,7 @@ answer regardless of how the figure looks.
 
 Test-set curves are fed their native-mesh `ele.csv`, never `ele_500.csv`. The latter was
 built with the same 500-element operator the reconstruction uses, so using it would let the
-method invert its own discretisation.
+method invert its own discretization.
 
 Score against the test set, not against `--ele-sim`. `Data/ELE_sim.csv` disagrees with its own
 ground-truth profile pushed through the current G by up to 20%, because that file predates the
@@ -141,7 +141,7 @@ require a retrain, not a redesign.
 {
     'model_state_dict': ...,
     'config':      {...},                 # TrainingConfig, including input_mode and hidden_dims
-    'input_stats': {'mean': ..., 'std': ...},   # how ELE was standardised
+    'input_stats': {'mean': ..., 'std': ...},   # how ELE was standardized
     'param_spec':  {'names', 'lower', 'upper', 'is_log'},
 }
 ```

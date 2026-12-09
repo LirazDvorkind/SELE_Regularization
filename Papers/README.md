@@ -112,7 +112,7 @@ Two things will save re-deriving when comparing the two:
   `2` — the manuscript's leading `2` in its Eq (11). Everyone maps this wrong once.
 - **The repo's `G` carries `alpha_b/alpha`; the manuscript's Eq (14) does not.** Once that is
   accounted for, the repo's closed-form ELE agrees with the manuscript's Eq (16) to
-  discretisation error.
+  discretization error.
 
 ## The thin-layer derivation
 

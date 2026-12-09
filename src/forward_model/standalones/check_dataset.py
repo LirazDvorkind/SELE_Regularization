@@ -32,7 +32,7 @@ _MATLAB = (_ROOT / "Data" / "score_model" / "datasets"
 _QUANTILES = (1, 5, 25, 50, 75, 95, 99)
 
 
-def _summarise(sele: np.ndarray) -> dict:
+def _summarize(sele: np.ndarray) -> dict:
     peak_index = np.argmax(sele, axis=1)
     return {
         "surface": sele[:, 0],
@@ -57,7 +57,7 @@ def main() -> None:
     print(f"Python  : {generated.shape[0]} curves x {generated.shape[1]} depths")
     print(f"MATLAB  : {matlab.shape[0]} curves x {matlab.shape[1]} depths\n")
 
-    python_stats, matlab_stats = _summarise(generated), _summarise(matlab)
+    python_stats, matlab_stats = _summarize(generated), _summarize(matlab)
     header = "  ".join(f"{q:>9d}%" for q in _QUANTILES)
     for name in python_stats:
         print(f"{name}")

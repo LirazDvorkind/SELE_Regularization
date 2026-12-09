@@ -11,12 +11,12 @@ Built by `python -m src.test_set.build_forward_model_set`, which defines the cur
 
 ## What is in it
 
-- **`fm_srv_*`, `fm_tau_*`**: one-at-a-time sweeps through the centre of the parameter box, at
+- **`fm_srv_*`, `fm_tau_*`**: one-at-a-time sweeps through the center of the parameter box, at
   the paper's SRV values and at those of its lifetimes that lie inside the box, so they read
   side by side with the paper-figure sweeps.
 - **`fm_rand_*`**: draws over the whole box from a seed the training set never used.
   `index.csv` records each curve's distance to the nearest training point, which the builder
-  prints next to the training set's own nearest-neighbour spacing. They are comparable: these
+  prints next to the training set's own nearest-neighbor spacing. They are comparable: these
   curves are as unseen as any point in the box can be.
 
 ## Conventions
@@ -25,7 +25,7 @@ Built by `python -m src.test_set.build_forward_model_set`, which defines the cur
 - `z_cm.csv` is shared: every curve is stored on the 500-element solver mesh the reconstruction
   reports on, so the comparison needs no interpolation.
 - `ele.csv` is the closed-form ELE, the same route that generated the training set. The
-  observation carries no discretisation error, so this is deliberately the ideal case.
+  observation carries no discretization error, so this is deliberately the ideal case.
 - No noise.
 - `index.csv` holds the true parameters. The doping `p0` is the one inference is given, as a
   real wafer's would be; the rest are for scoring parameter recovery after inference, and

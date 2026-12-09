@@ -36,7 +36,7 @@ _inv = None
 def _init_worker():
     global _inv
     inv = measurement.operator(truth_mod.THESIS_DEVICE.length_cm, measurement.INVERSION_SPACING_CM)
-    L = build_L(CONFIG.L_flag, inv.centres_cm.size)
+    L = build_L(CONFIG.L_flag, inv.centers_cm.size)
     kappa_vals = np.logspace(*np.log10(CONFIG.kappa_range), CONFIG.n_kappa)
     _inv = (inv.G, L, kappa_vals)
 
@@ -50,9 +50,9 @@ def _tikhonov(ele):
     return np.stack([S for S, keep in zip(S_list, window) if keep]).mean(axis=0)
 
 
-def dip_depth(z_cm, recon, reference, centre_cm):
-    """How far the reconstruction falls below the dip-free reference at the dip centre (1 = to zero)."""
-    i = int(np.argmin(np.abs(z_cm - centre_cm)))
+def dip_depth(z_cm, recon, reference, center_cm):
+    """How far the reconstruction falls below the dip-free reference at the dip center (1 = to zero)."""
+    i = int(np.argmin(np.abs(z_cm - center_cm)))
     return 1.0 - recon[..., i] / reference[i]
 
 
@@ -62,18 +62,18 @@ def main():
     device = truth_mod.THESIS_DEVICE
     fine = measurement.operator(device.length_cm, measurement.TRUTH_SPACING_CM)
     inv = measurement.operator(device.length_cm, measurement.INVERSION_SPACING_CM)
-    z = inv.centres_cm
+    z = inv.centers_cm
     ell = {level: measurement.blur_width(inv, level) for level in NOISE_LEVELS}
 
     cases = []
     for xj_um in JUNCTION_DEPTHS_UM:
         truth = truth_mod.junction_truth(junction_cm=xj_um / UM)
-        s_fine = truth_mod.resample(truth, fine.centres_cm)
+        s_fine = truth_mod.resample(truth, fine.centers_cm)
         cases.append(dict(xj_um=xj_um, truth=truth,
                           s=truth_mod.resample(truth, z),
                           s_fill=truth_mod.filled_dip(truth, z, truth_mod.resample(truth, z)),
                           ele=fine.G @ s_fine,
-                          ele_fill=fine.G @ truth_mod.filled_dip(truth, fine.centres_cm, s_fine)))
+                          ele_fill=fine.G @ truth_mod.filled_dip(truth, fine.centers_cm, s_fine)))
 
     jobs = []
     for c in cases:
@@ -91,15 +91,15 @@ def main():
     summary = {}
     for c in cases:
         t = c["truth"]
-        centre = 0.5 * sum(t.depletion_cm)
-        c["centre"] = centre
-        ell_here = {lv: ell[lv][np.argmin(np.abs(z - centre))] * UM for lv in NOISE_LEVELS}
+        center = 0.5 * sum(t.depletion_cm)
+        c["center"] = center
+        ell_here = {lv: ell[lv][np.argmin(np.abs(z - center))] * UM for lv in NOISE_LEVELS}
         print(f"\njunction {c['xj_um']} um: depletion {t.depletion_cm[0] * UM:.3f}-{t.depletion_cm[1] * UM:.3f} um, "
               f"relative ELE change from filling the dip: "
               f"{np.sqrt(np.mean(((c['ele'] - c['ele_fill']) / c['ele']) ** 2)) * 100:.1f}% rms")
         for lv in NOISE_LEVELS:
-            d = dip_depth(z, recon[c["xj_um"], lv, "ele"], c["s_fill"], centre)
-            f = dip_depth(z, recon[c["xj_um"], lv, "ele_fill"], c["s_fill"], centre)
+            d = dip_depth(z, recon[c["xj_um"], lv, "ele"], c["s_fill"], center)
+            f = dip_depth(z, recon[c["xj_um"], lv, "ele_fill"], c["s_fill"], center)
             summary[c["xj_um"], lv] = (d, f)
             print(f"  noise {lv * 100:g}%: blur width at dip {ell_here[lv]:.2f} um; recovered dip depth "
                   f"{np.median(d):.2f} [{np.percentile(d, 10):.2f}, {np.percentile(d, 90):.2f}], "

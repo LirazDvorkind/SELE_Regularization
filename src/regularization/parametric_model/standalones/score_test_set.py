@@ -47,8 +47,8 @@ _SAMPLES = 4000
 _ZONES = ((0.0, 1.0), (1.0, 3.0), (3.0, 8.0), (8.0, 30.0))
 
 
-def _score(model, curve_id, ele, truth_z, truth_sele, n_samples):
-    ensemble = sample_sele(model, ele, n_samples=n_samples)
+def _score(model, curve_id, ele, doping, truth_z, truth_sele, n_samples):
+    ensemble = sample_sele(model, ele, doping, n_samples=n_samples)
 
     # The ensemble lives on the solver mesh; the truth may be on its own, finer and deeper.
     truth = np.interp(ensemble.z_cm, truth_z, truth_sele)
@@ -86,18 +86,19 @@ def main() -> None:
 
     if args.set == "paper":
         for curve in load_test_set(include_reference=False):
-            _score(model, curve.curve_id, curve.ele, curve.z_cm, curve.sele, args.samples)
+            _score(model, curve.curve_id, curve.ele, curve.doping, curve.z_cm, curve.sele,
+                   args.samples)
         return
 
     recovered = []
     curves = load_forward_model_set()
     for curve in curves:
-        selection = _score(model, curve.curve_id, curve.ele, curve.z_cm, curve.sele,
-                           args.samples)
+        selection = _score(model, curve.curve_id, curve.ele, curve.doping, curve.z_cm,
+                           curve.sele, args.samples)
         recovered.append(selection.best_params)
 
-    # Reported in decades: every parameter is sampled log-uniformly, and alpha_scale and p0
-    # span orders of magnitude, so a ratio is the comparable unit across all five.
+    # Reported in decades: every parameter is sampled log-uniformly and spans orders of
+    # magnitude, so a ratio is the comparable unit across all of them.
     print("\n  best draw's parameters against the truth, log10(best / true) in decades")
     print(f"  {'curve':<14}" + "".join(f"{name:>12}" for name in model.spec.names))
     for curve, best in zip(curves, recovered):

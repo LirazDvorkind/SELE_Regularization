@@ -1,4 +1,4 @@
-"""Turning an ELE measurement into network input.
+"""Turning an ELE measurement and the wafer's doping into network input.
 
 Shared by training and inference on purpose: a mismatch between the two is silent and would
 look like a badly trained network rather than a bug.
@@ -28,8 +28,7 @@ def _log_ele(ele: NDArray[np.float64]) -> NDArray[np.float64]:
     return np.log10(ele)
 
 
-def raw_features(ele: NDArray[np.float64], input_mode: str) -> NDArray[np.float64]:
-    """Pre-standardisation features, ``(n, input_dim)``."""
+def ele_features(ele: NDArray[np.float64], input_mode: str) -> NDArray[np.float64]:
     log_ele = _log_ele(ele)
     if input_mode == "log_amplitude_shape":
         amplitude = log_ele.mean(axis=1, keepdims=True)
@@ -39,8 +38,24 @@ def raw_features(ele: NDArray[np.float64], input_mode: str) -> NDArray[np.float6
     raise ValueError(f"unknown input_mode {input_mode!r}, expected one of {INPUT_MODES}")
 
 
-def fit_input_stats(ele: NDArray[np.float64], input_mode: str) -> Dict[str, NDArray[np.float64]]:
-    features = raw_features(ele, input_mode)
+def raw_features(
+        ele: NDArray[np.float64],
+        doping: NDArray[np.float64],
+        input_mode: str,
+) -> NDArray[np.float64]:
+    """Pre-standardisation features, ``(n, input_dim)``: the ELE features, then log10 doping."""
+    ele_part = ele_features(ele, input_mode)
+    log_doping = np.log10(np.asarray(doping, dtype=np.float64)).reshape(-1, 1)
+    log_doping = np.broadcast_to(log_doping, (ele_part.shape[0], 1))
+    return np.concatenate([ele_part, log_doping], axis=1)
+
+
+def fit_input_stats(
+        ele: NDArray[np.float64],
+        doping: NDArray[np.float64],
+        input_mode: str,
+) -> Dict[str, NDArray[np.float64]]:
+    features = raw_features(ele, doping, input_mode)
     std = features.std(axis=0)
     # A channel with no variation carries no information; leaving its std at zero would turn
     # the standardisation into a division by zero.
@@ -50,15 +65,32 @@ def fit_input_stats(ele: NDArray[np.float64], input_mode: str) -> Dict[str, NDAr
 
 def transform(
         ele: NDArray[np.float64],
+        doping: NDArray[np.float64],
         input_mode: str,
         stats: Dict[str, NDArray[np.float64]],
 ) -> NDArray[np.float64]:
-    features = raw_features(ele, input_mode)
+    features = raw_features(ele, doping, input_mode)
     return (features - np.asarray(stats["mean"])) / np.asarray(stats["std"])
 
 
+def transform_ele(
+        ele: NDArray[np.float64],
+        input_mode: str,
+        stats: Dict[str, NDArray[np.float64]],
+) -> NDArray[np.float64]:
+    """The ELE columns of ``transform`` alone, for checks that must not depend on the doping."""
+    features = ele_features(ele, input_mode)
+    return (features - np.asarray(stats["mean"])[:-1]) / np.asarray(stats["std"])[:-1]
+
+
+def doping_noise_std(stats: Dict[str, NDArray[np.float64]], sigma_decades: float) -> float:
+    """``sigma_decades`` of doping error, in the standardised units of the doping column."""
+    return sigma_decades / float(np.asarray(stats["std"])[-1])
+
+
 def input_dim(n_wavelengths: int, input_mode: str) -> int:
-    return n_wavelengths + 1 if input_mode == "log_amplitude_shape" else n_wavelengths
+    ele_dim = n_wavelengths + 1 if input_mode == "log_amplitude_shape" else n_wavelengths
+    return ele_dim + 1
 
 
 def describe(ele: NDArray[np.float64]) -> Tuple[float, float]:

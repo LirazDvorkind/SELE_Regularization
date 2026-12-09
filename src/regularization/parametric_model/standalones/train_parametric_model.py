@@ -10,6 +10,10 @@ Reported each epoch:
   * 68/95% coverage -- the fraction of held-out truths inside the predicted ellipsoids.
     A network can drive the NLL down by being overconfident on average, and coverage is what
     catches that. Error bars that do not cover are worse than no error bars.
+
+The doping input carries fresh random error every batch, ``doping_sigma_decades`` in log10.
+The validation split gets one fixed draw of the same error, so its numbers are comparable
+from epoch to epoch and describe a network given an approximate doping.
 """
 
 from __future__ import annotations
@@ -26,6 +30,7 @@ from torch.utils.data import DataLoader, TensorDataset
 from src.forward_model.parameters import ParameterSpec
 from src.regularization.parametric_model import features as feat
 from src.regularization.parametric_model.model_definition import (
+    CONDITIONING_PARAMETER,
     build_parametric_network,
     gaussian_nll,
 )
@@ -49,15 +54,15 @@ class TrainingConfig:
     weight_decay: float = 0.0
     validation_fraction: float = 0.1
     seed: int = 42
+    doping_sigma_decades: float = 0.2
 
     input_dim: int = field(default=0)       # filled in from the data
-    n_parameters: int = field(default=5)
+    n_parameters: int = field(default=3)
 
 
 def load_dataset(config: TrainingConfig):
     payload = np.load(config.data_path, allow_pickle=False)
     ele = payload["ele"]
-    targets = payload["params_normalized"]
     spec = ParameterSpec(
         names=tuple(str(n) for n in payload["param_names"]),
         units=tuple(ParameterSpec().units),
@@ -71,10 +76,16 @@ def load_dataset(config: TrainingConfig):
     n_validation = int(round(config.validation_fraction * ele.shape[0]))
     validation_idx, train_idx = order[:n_validation], order[n_validation:]
 
+    doping_index = spec.names.index(CONDITIONING_PARAMETER)
+    doping = payload["params"][:, doping_index]
+    targets = np.delete(payload["params_normalized"], doping_index, axis=1)
+
     # Standardisation statistics come from the training split alone, so the validation
     # numbers stay an honest estimate of unseen data.
-    stats = feat.fit_input_stats(ele[train_idx], config.input_mode)
-    inputs = feat.transform(ele, config.input_mode, stats)
+    stats = feat.fit_input_stats(ele[train_idx], doping[train_idx], config.input_mode)
+    inputs = feat.transform(ele, doping, config.input_mode, stats)
+    doping_noise = feat.doping_noise_std(stats, config.doping_sigma_decades)
+    inputs[validation_idx, -1] += doping_noise * rng.standard_normal(validation_idx.size)
 
     amplitude_spread, shape_spread = feat.describe(ele)
     print(f"  {ele.shape[0]} curves, {ele.shape[1]} wavelengths")
@@ -85,7 +96,7 @@ def load_dataset(config: TrainingConfig):
     train = TensorDataset(to_tensor(inputs[train_idx]), to_tensor(targets[train_idx]))
     validation = TensorDataset(to_tensor(inputs[validation_idx]),
                                to_tensor(targets[validation_idx]))
-    return train, validation, stats, spec, inputs.shape[1]
+    return train, validation, stats, spec, inputs.shape[1], doping_noise
 
 
 @torch.no_grad()
@@ -94,10 +105,10 @@ def evaluate(network, loader, device) -> Tuple[float, float, float]:
     network.eval()
     total_nll, total_n = 0.0, 0
     inside_68, inside_95 = 0, 0
-    # Squared Mahalanobis radius containing 68.27% / 95.45% of a 5-D Gaussian.
+    # Squared Mahalanobis radius containing 68.27% / 95.45% of the network's Gaussian.
     from scipy.stats import chi2
-    threshold_68 = chi2.ppf(0.6827, df=5)
-    threshold_95 = chi2.ppf(0.9545, df=5)
+    threshold_68 = chi2.ppf(0.6827, df=network.n_parameters)
+    threshold_95 = chi2.ppf(0.9545, df=network.n_parameters)
 
     for x, y in loader:
         x, y = x.to(device), y.to(device)
@@ -122,7 +133,7 @@ def train(config: TrainingConfig) -> None:
     print(f"Device: {device}")
 
     print(f"Loading {Path(config.data_path).name}")
-    train_set, validation_set, stats, spec, input_dim = load_dataset(config)
+    train_set, validation_set, stats, spec, input_dim, doping_noise = load_dataset(config)
     config.input_dim = input_dim
 
     network = build_parametric_network(asdict(config)).to(device)
@@ -142,6 +153,7 @@ def train(config: TrainingConfig) -> None:
         running, seen = 0.0, 0
         for x, y in train_loader:
             x, y = x.to(device), y.to(device)
+            x[:, -1] += doping_noise * torch.randn(x.shape[0], device=device)
             optimizer.zero_grad(set_to_none=True)
             mean, scale_tril = network(x)
             loss = gaussian_nll(mean, scale_tril, y)

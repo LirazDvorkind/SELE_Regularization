@@ -22,6 +22,10 @@ from src.types.enums import GStorage
 _DATA_DIR = Path(__file__).resolve().parents[2] / "Data"
 _TEST_SET_DIR = _DATA_DIR / "test_set"
 
+# Hole concentration of every paper-figure curve: the best-fit doping of the paper's
+# simulations (SI Table S5.1), the wafer itself being specified at (1.74 +- 0.83)e19.
+PAPER_DOPING_CM3 = 1e19
+
 
 @dataclass
 class GroundTruthCurve:
@@ -32,6 +36,10 @@ class GroundTruthCurve:
     z_cm: NDArray[np.float64]
     sele: NDArray[np.float64]
     ele: NDArray[np.float64]
+
+    @property
+    def doping(self) -> float:
+        return PAPER_DOPING_CM3
 
     @property
     def label(self) -> str:
@@ -179,7 +187,7 @@ class ForwardModelCurve:
     """A test curve made by the parametric method's own simulator, with the parameters behind it.
 
     ``true_params`` exists for scoring parameter recovery afterwards. Inference must be given
-    ``ele`` alone; handing it anything else turns the test into a lookup.
+    ``ele`` and ``doping`` alone; handing it anything else turns the test into a lookup.
     """
 
     curve_id: str
@@ -188,6 +196,11 @@ class ForwardModelCurve:
     sele: NDArray[np.float64]
     ele: NDArray[np.float64]
     true_params: NDArray[np.float64]  # physical units, in PARAMETER_NAMES order
+
+    @property
+    def doping(self) -> float:
+        from src.forward_model.parameters import PARAMETER_NAMES
+        return float(self.true_params[PARAMETER_NAMES.index("p0")])
 
 
 def load_forward_model_set() -> List[ForwardModelCurve]:

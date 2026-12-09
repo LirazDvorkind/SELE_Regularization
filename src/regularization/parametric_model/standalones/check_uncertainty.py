@@ -45,7 +45,7 @@ def main() -> None:
 
     rows = []
     for curve in load_test_set(include_reference=False):
-        ensemble = sample_sele(model, curve.ele, n_samples=args.samples)
+        ensemble = sample_sele(model, curve.ele, curve.doping, n_samples=args.samples)
         truth = np.interp(ensemble.z_cm, curve.z_cm, curve.sele)
         near = ensemble.z_cm / 1e-4 < _SURFACE_UM
 

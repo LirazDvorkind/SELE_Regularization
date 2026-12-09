@@ -1,8 +1,9 @@
 """From an ELE measurement to a family of plausible SELE curves.
 
-The network gives a Gaussian over normalised parameters. Everything after that is physics:
-draw parameter vectors, run the simulator, and the result is an ensemble of real profiles, so
-whatever is read off it stays physically admissible no matter how wide it gets.
+The network gives a Gaussian over normalised D, S and tau for a stated doping. Everything
+after that is physics: draw parameter vectors, complete each with the stated doping exactly,
+run the simulator, and the result is an ensemble of real profiles, so whatever is read off it
+stays physically admissible no matter how wide it gets.
 
 What this module reports are percentiles of that ensemble as drawn, with every sample counting
 equally. That is the network's own spread and it is *not* what the figures or the headline
@@ -27,7 +28,10 @@ from src.forward_model.ele import mesh_and_operator
 from src.forward_model.parameters import ParameterSpec
 from src.forward_model.sele_simulator import simulate_sele
 from src.regularization.parametric_model import features as feat
-from src.regularization.parametric_model.model_definition import build_parametric_network
+from src.regularization.parametric_model.model_definition import (
+    CONDITIONING_PARAMETER,
+    build_parametric_network,
+)
 
 
 @dataclass(frozen=True)
@@ -45,9 +49,9 @@ class SeleEnsemble:
     z_cm: NDArray[np.float64]
     sele: NDArray[np.float64]              # (n_samples, n_depths)
     ele: NDArray[np.float64]               # (n_samples, n_wavelengths), refit through G
-    params: NDArray[np.float64]            # (n_samples, 5), physical units
-    mean_normalized: NDArray[np.float64]   # (5,)
-    covariance_normalized: NDArray[np.float64]  # (5, 5)
+    params: NDArray[np.float64]            # (n_samples, 4), physical units, doping included
+    mean_normalized: NDArray[np.float64]   # (4,), doping at its stated value
+    covariance_normalized: NDArray[np.float64]  # (4, 4), zero in the doping row and column
 
     def percentile(self, q) -> NDArray[np.float64]:
         return np.percentile(self.sele, q, axis=0)
@@ -77,29 +81,49 @@ def load_model(checkpoint_path: str, device: Optional[torch.device] = None) -> P
 def predict_posterior(
         model: PosteriorModel,
         ele: NDArray[np.float64],
+        doping: float,
 ) -> Tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """``(mean, covariance)`` over *normalised* parameters for one measurement."""
-    x = feat.transform(np.atleast_2d(ele), model.input_mode, model.input_stats)
+    """``(mean, covariance)`` over all *normalised* simulator parameters for one measurement.
+
+    The doping enters as given, with zero variance; the network supplies the rest.
+    """
+    x = feat.transform(np.atleast_2d(ele), [doping], model.input_mode, model.input_stats)
     with torch.no_grad():
         mean, scale_tril = model.network(torch.tensor(x, dtype=torch.float32))
-    covariance = (scale_tril @ scale_tril.transpose(-1, -2))[0].numpy().astype(np.float64)
-    return mean[0].numpy().astype(np.float64), covariance
+    predicted_mean = mean[0].numpy().astype(np.float64)
+    predicted_cov = (scale_tril @ scale_tril.transpose(-1, -2))[0].numpy().astype(np.float64)
+
+    doping_index = model.spec.names.index(CONDITIONING_PARAMETER)
+    predicted = np.arange(model.spec.size) != doping_index
+    stated = np.full(model.spec.size, doping)
+    full_mean = model.spec.to_normalized(stated)
+    full_mean[predicted] = predicted_mean
+    full_cov = np.zeros((model.spec.size, model.spec.size))
+    full_cov[np.ix_(predicted, predicted)] = predicted_cov
+    return full_mean, full_cov
 
 
 def sample_sele(
         model: PosteriorModel,
         ele: NDArray[np.float64],
+        doping: float,
         n_samples: int = 4000,
         resolution: int = 500,
         seed: int = 0,
 ) -> SeleEnsemble:
-    mean, covariance = predict_posterior(model, ele)
+    mean, covariance = predict_posterior(model, ele, doping)
 
+    doping_index = model.spec.names.index(CONDITIONING_PARAMETER)
+    predicted = np.arange(model.spec.size) != doping_index
     rng = np.random.default_rng(seed)
-    draws = rng.multivariate_normal(mean, covariance, size=n_samples, method="cholesky")
+    draws = np.tile(mean, (n_samples, 1))
+    draws[:, predicted] = rng.multivariate_normal(
+        mean[predicted], covariance[np.ix_(predicted, predicted)], size=n_samples,
+        method="cholesky")
     # The simulator was only ever exercised inside the sampled box, and a Gaussian has
     # unbounded tails, so clip rather than extrapolate the physics.
     params = model.spec.from_normalized(model.spec.clip_normalized(draws))
+    params[:, doping_index] = doping
 
     z_cm, _ = mesh_and_operator(resolution)
     sele = simulate_sele(params, z_cm)

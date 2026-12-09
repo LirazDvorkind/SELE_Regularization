@@ -134,7 +134,7 @@ def reconstruct_all(curves: list[GroundTruthCurve]) -> dict[str, tuple]:
     results = {}
     for curve in curves:
         z_cm = load_on_solver_mesh(curve.curve_id).z_centres_cm
-        ensemble = sample_sele(parametric, curve.ele)
+        ensemble = sample_sele(parametric, curve.ele, curve.doping)
         selection = unc.select(ensemble, curve.ele)
         results[curve.curve_id] = (z_cm, np.interp(z_cm, curve.z_cm, curve.sele), {
             "parametric": np.interp(z_cm, ensemble.z_cm, selection.best_sele),

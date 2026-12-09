@@ -1,13 +1,18 @@
-"""A network that reads an ELE measurement and returns a Gaussian over the five parameters.
+"""A network that reads an ELE measurement and the wafer's doping and returns a Gaussian over
+D, S and tau.
+
+The doping is an input rather than an output because a real wafer's doping is known from its
+supplier or a Hall measurement, if only to tens of percent. Training jitters it by
+``doping_sigma_decades``, so the network treats it as approximate.
 
 The forward problem is strongly many-to-one: the feasibility work measured only about two
-effective degrees of freedom resolvable against five real parameters. A network that emitted
-five numbers would have to pick one point out of a ridge of equally good answers and could
-not say so. Predicting a *full* covariance lets it report "these two trade off against each
-other" -- a statement five independent error bars cannot make.
+effective degrees of freedom resolvable in the ELE. A network that emitted three numbers
+would have to pick one point out of a ridge of equally good answers and could not say so.
+Predicting a *full* covariance lets it report "these two trade off against each other" -- a
+statement independent error bars cannot make.
 
-Trained on clean, noise-free data, so the spread it learns is the ambiguity of the physics
-itself rather than measurement noise.
+Trained on clean, noise-free ELE, so the spread it learns is the ambiguity of the physics
+plus the doping error, not measurement noise.
 """
 
 from __future__ import annotations
@@ -17,9 +22,11 @@ from typing import Tuple
 import torch
 import torch.nn as nn
 
-# Log-amplitude scalar plus the amplitude-normalised log shape.
-DEFAULT_INPUT_DIM = 29
-N_PARAMETERS = 5
+# Log-amplitude scalar, the amplitude-normalised log shape, then log10 doping.
+DEFAULT_INPUT_DIM = 30
+# The simulator parameter given to the network; it predicts all the others.
+CONDITIONING_PARAMETER = "p0"
+N_PARAMETERS = 3
 # Strictly positive floor on the Cholesky diagonal. Without it the likelihood is unbounded:
 # the network can drive a variance to zero and collect infinite reward on one sample.
 MIN_SCALE = 1e-4
@@ -42,7 +49,7 @@ class ResidualBlock(nn.Module):
 
 
 class ParametricPosteriorNetwork(nn.Module):
-    """ELE -> ``(mu, scale_tril)`` of a Gaussian over normalised parameters."""
+    """ELE and doping -> ``(mu, scale_tril)`` of a Gaussian over normalised D, S, tau."""
 
     def __init__(
             self,

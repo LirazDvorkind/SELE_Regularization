@@ -29,20 +29,20 @@ from src.regularization.parametric_model.inference import (
 from src.regularization.parametric_model import in_distribution as indist
 from src.regularization.parametric_model import uncertainty as unc
 from src.regularization.parametric_model.plot_parametric_result import save_figures
-from src.test_set.loader import load_curve, load_test_set
+from src.test_set.loader import PAPER_DOPING_CM3, load_curve, load_test_set
 
 _ROOT = Path(__file__).resolve().parents[4]
 _DEFAULT_CHECKPOINT = _ROOT / "Data" / "parametric_model" / "models" / "parametric_posterior.pt"
 _OUTPUT_DIR = _ROOT / "results" / "parametric_model"
 
 
-def _report(model, stem, ele, wavelengths, truth_z=None, truth_sele=None,
+def _report(model, stem, ele, doping, wavelengths, truth_z=None, truth_sele=None,
             n_samples=4000, output_dir=_OUTPUT_DIR):
     print(f"\n{stem}")
     # Before anything else: a measurement unlike the training data makes every number below
     # meaningless, and nothing in them would say so on its own.
     print(indist.report(model, ele))
-    ensemble = sample_sele(model, ele, n_samples=n_samples)
+    ensemble = sample_sele(model, ele, doping, n_samples=n_samples)
 
     print(f"  posterior mean: {model.spec.describe(mean_parameters(model, ensemble))}")
     print("  ELE residual against the measurement:")
@@ -83,7 +83,7 @@ def main() -> None:
               "by up to 20%.\nThat file predates the optics unification, so part of any "
               "residual here is that gap,\nnot the reconstruction. The test-set curves are "
               "self-consistent and are the better score.")
-        _report(model, "ele_sim", ele, wavelengths,
+        _report(model, "ele_sim", ele, PAPER_DOPING_CM3, wavelengths,
                 truth_z=reference.z_cm, truth_sele=reference.sele, n_samples=args.samples)
 
     curves = []
@@ -93,7 +93,7 @@ def main() -> None:
         curves = [load_curve(args.curve)]
 
     for curve in curves:
-        _report(model, curve.curve_id, curve.ele, wavelengths,
+        _report(model, curve.curve_id, curve.ele, curve.doping, wavelengths,
                 truth_z=curve.z_cm, truth_sele=curve.sele, n_samples=args.samples)
 
     if not curves and not args.ele_sim:

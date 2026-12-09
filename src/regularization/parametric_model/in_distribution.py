@@ -10,11 +10,14 @@ Two tests, because they fail differently:
 * **per-channel range** catches gross extrapolation: some input channel is beyond anything
   seen in training. Cheap and interpretable, but weak on its own -- a point can sit inside
   every channel's range and still be nowhere near the training data.
-* **off-manifold distance** catches that second case. The 29 input channels are not
-  independent; the training curves lie close to a subspace of about four dimensions, because
-  five physical parameters generated them. Distance from that subspace says whether a
+* **off-manifold distance** catches that second case. The 29 ELE channels are not
+  independent; the training curves lie close to a low-dimensional subspace, because four
+  physical parameters generated them. Distance from that subspace says whether a
   measurement is the sort of curve the simulator can make at all, which per-channel ranges
   cannot see.
+
+Only the ELE channels are checked. The doping input is stated with an error of its own, so a
+real wafer's stated doping sits off the training subspace by design.
 
 Both reference the training set rather than a chosen threshold, so the verdict is "unlike the
 training data" rather than "far from the mean in some units".
@@ -37,7 +40,7 @@ _ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DATASET = _ROOT / "Data" / "parametric_model" / "datasets" / "parametric_100k_train.npz"
 
 # The subspace is cut where adding components stops describing the data and starts describing
-# floating-point noise; 99.99% lands at four for this training set.
+# floating-point noise, at 99.99% of the variance.
 _VARIANCE_KEPT = 0.9999
 # A measurement further off the subspace than all but this fraction of training curves is
 # reported as out of distribution.
@@ -71,7 +74,7 @@ def _envelope(dataset_path: str, input_mode: str, stats_key: bytes) -> TrainingE
     payload = np.load(dataset_path, allow_pickle=False)
     stats = {"mean": np.frombuffer(stats_key[:len(stats_key) // 2], dtype=np.float64),
              "std": np.frombuffer(stats_key[len(stats_key) // 2:], dtype=np.float64)}
-    features = feat.transform(payload["ele"], input_mode, stats)
+    features = feat.transform_ele(payload["ele"], input_mode, stats)
 
     mean = features.mean(axis=0)
     centred = features - mean
@@ -110,7 +113,7 @@ def check(
         dataset_path: Optional[Path] = None,
 ) -> DistributionCheck:
     envelope = training_envelope(model, dataset_path)
-    x = feat.transform(np.atleast_2d(ele), model.input_mode, model.input_stats)[0]
+    x = feat.transform_ele(np.atleast_2d(ele), model.input_mode, model.input_stats)[0]
 
     span = envelope.channel_high - envelope.channel_low
     excess = np.maximum(envelope.channel_low - x, x - envelope.channel_high)

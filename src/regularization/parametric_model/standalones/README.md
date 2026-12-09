@@ -1,7 +1,8 @@
 # Parametric posterior model — training and inference
 
-A network that reads an ELE measurement and returns a Gaussian over the five simulator
-parameters, with the full covariance between them. SELE curves come from running the
+A network that reads an ELE measurement and the wafer's doping and returns a Gaussian over
+the other three simulator parameters (D, S, tau), with the full covariance between them.
+Training adds random error to the doping input, so the network treats it as approximate. SELE curves come from running the
 physics on samples from that Gaussian, not from a generative model.
 
 ## Files

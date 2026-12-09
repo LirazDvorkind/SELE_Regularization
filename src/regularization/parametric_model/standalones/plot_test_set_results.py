@@ -70,8 +70,9 @@ class Scored:
     true_params: NDArray[np.float64] | None = None
 
 
-def _score(model, curve_id, group, ele, truth_z, truth_sele, n_samples, true_params=None):
-    ensemble = sample_sele(model, ele, n_samples=n_samples)
+def _score(model, curve_id, group, ele, doping, truth_z, truth_sele, n_samples,
+           true_params=None):
+    ensemble = sample_sele(model, ele, doping, n_samples=n_samples)
     truth = np.interp(ensemble.z_cm, truth_z, truth_sele)
     selection = unc.select(ensemble, ele)
     z_um = ensemble.z_cm / 1e-4
@@ -277,11 +278,13 @@ def main() -> None:
     model = load_model(args.checkpoint)
     _OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    paper = [_score(model, c.curve_id, c.param_name, c.ele, c.z_cm, c.sele, args.samples)
+    paper = [_score(model, c.curve_id, c.param_name, c.ele, c.doping, c.z_cm, c.sele,
+                    args.samples)
              for c in load_test_set(include_reference=False)]
-    # true_params is handed to the scorer only for plotting; inference sees c.ele alone.
-    forward = [_score(model, c.curve_id, c.group, c.ele, c.z_cm, c.sele, args.samples,
-                      true_params=c.true_params)
+    # true_params is handed to the scorer only for plotting; inference sees c.ele and
+    # c.doping alone.
+    forward = [_score(model, c.curve_id, c.group, c.ele, c.doping, c.z_cm, c.sele,
+                      args.samples, true_params=c.true_params)
                for c in load_forward_model_set()]
 
     _curve_grid(forward, "Forward-model test set: parametric reconstruction",
